@@ -17,7 +17,7 @@
 <p><strong>云台。</strong>按实物选入口。连续旋转舵机配 REV 正交编码器，从 <a href="#TurretEncoderTestOpMode">Turret Encoder Test</a> 开始，再做 <a href="#TurretPlantCalibrationOpMode">Turret Plant Calibration</a>。双位置模式 Axon 从 <a href="#DualAxonTurretTestOpMode">Dual Axon Turret Test</a> 开始。仓库默认关闭比赛云台，各测试是否独立映射硬件见卡片。</p>
 <p><strong>视觉。</strong>仓库默认 <code>vision.enabled=false</code>。开启相机并保持连续采集后，先用 <a href="#HiveVisionTestOpMode">Hive Vision Test</a> 对照标签高度与相机姿态，再用 <a href="#HiveUpDetectorOpMode">Hive Up Detector</a> 判断面前这一侧哪种颜色朝上。</p>
 <p><strong>配置回填。</strong>需要持久化的比赛参数先填回 <a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/config/config.yaml">37049-2 的 config.yaml</a>，在机器人项目根目录运行 <code>./gradlew pushConfig</code>，成功后在 DS 重新 INIT 对应 OpMode。只改已有 YAML 参数通常无需重装 APK。Panels 的在线值和测试导出的 CSV/YAML 是否生效，见各卡的结果说明。</p>
-<p><strong>入口和单位。</strong>队伍测试在 Driver Station（DS）按卡片的英文名选择；Disabled 项须使用已启用并重新安装的代码版本。Pedro 调试从连接 Control Hub Wi-Fi 的浏览器打开 <a href="http://192.168.43.1:10158/">AutoTune</a>。飞轮字段带 RPM 字样时，本队控制器和日志通常以编码器 ticks/s 计；场地距离以英寸计。</p>
+<p><strong>入口和单位。</strong>队伍测试在 Driver Station（DS）按卡片的英文名选择；Disabled 项须使用已启用并重新安装的代码版本。电脑连上 Control Hub Wi-Fi 后，打开 <a href="http://192.168.43.1:8001/">Panels（8001）</a> 调卡片点名的参数或查看遥测；运行 Pedro 调试则打开 <a href="http://192.168.43.1:10158/">AutoTune（10158）</a>。飞轮字段带 RPM 字样时，本队控制器和日志通常以编码器 ticks/s 计；场地距离以英寸计。</p>
 </div></details>
 <div class="controls" hidden>
 <label class="search-label" for="q">查找测试</label>
@@ -319,7 +319,7 @@
 </article>
 <article id="ManualTurretTurnTest" data-category="云台与编码器" data-disabled="false">
 <details>
-<summary><span><span class="name">Manual Turret Turn Tester</span><span class="desc">用扳机手动转动云台或切换到目标角保持，观察角度和限位。</span></span><span class="kind">TeleOp · Test</span></summary>
+<summary><span><span class="name">Manual Turret Turn Tester</span><span class="desc">方向键下在中心校零，方向键右发送 Panels 的目标角，观察反馈与限位。</span></span><span class="kind">TeleOp · Test</span></summary>
 <div class="body">
 <h3>准备条件</h3>
 <p>用于已启用的连续旋转舵机云台与角度反馈；还会创建 Pedro Follower，因此底盘定位硬件也要可初始化。仓库默认 turret.enabled = false。若是双位置 Axon，检查动作请用 Dual Axon Turret Test；本程序的双位置分支只更新目标，没有调用写出位置的 periodic()。</p>
@@ -769,7 +769,7 @@
 </article>
 <article id="ShovelTestOpMode" data-category="辅助机构" data-disabled="false">
 <details>
-<summary><span><span class="name">Shovel Test</span><span class="desc">切换双舵机铲子的升降、断力，检查两侧方向及动作后 PWM 状态。</span></span><span class="kind">TeleOp · Test</span></summary>
+<summary><span><span class="name">Shovel Test</span><span class="desc">切换双舵机铲子的升降，检查两侧方向及定时断开 PWM 的状态。</span></span><span class="kind">TeleOp · Test</span></summary>
 <div class="body">
 <h3>准备条件</h3>
 <p>将 shovel.enabled 设为 true 并推送配置。当前仓库默认为 false；两侧位置舵机名称为 left 和 right。核对左右反向、基准位置及铲子可运动范围。</p>
