@@ -64,6 +64,13 @@ article > details[open] > summary::after { content: "−"; }
 .tools { margin-top: 15px; border-top: 1px solid #dee7eb; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: .88rem; }
 .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 input[type=checkbox] { width: 1rem; height: 1rem; accent-color: #266756; }
+article.checked,
+article.checked:has(> details[open]) { background: #e5f5eb; border-color: #66a982; }
+article.checked > details > summary:hover { background: #d5eddf; }
+article.checked .name { color: #185b36; }
+article.checked .body,
+article.checked .tools,
+article.checked .sub { border-color: #b0d5be; }
 .checked .name::after { content: " · 已测试"; font-weight: 500; font-size: .82rem; color: #17614b; }
 :focus-visible { outline: 3px solid #1777a0; outline-offset: 2px; }
 summary:focus-visible { outline-offset: -3px; }
