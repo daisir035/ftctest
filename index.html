@@ -1,1 +1,1271 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37049-2 · FTC 测试手册</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#172b4d;font:15px/1.65 system-ui,sans-serif}header{background:#112c4f;color:white;padding:50px 7vw 35px}header p{color:#bed2ec}h1{font-size:clamp(27px,5vw,44px);margin:0}main{max-width:1100px;margin:auto;padding:24px}.notice{background:#fff6e2;border:1px solid #f0d8a1;padding:16px;border-radius:12px;margin-bottom:18px}.filters{position:sticky;top:0;background:#f6f8fc;padding:12px 0;z-index:2}input{width:100%;padding:14px;border:1px solid #ccd5e5;border-radius:10px;font:inherit}button{font:inherit;border:1px solid #d2dbea;background:white;color:#1d4b8f;border-radius:20px;padding:7px 14px;margin:8px 4px 0 0;cursor:pointer}button.active{background:#1b57a5;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}article{background:white;border:1px solid #dce4f0;border-radius:14px;padding:20px}h2{font-size:19px;margin:12px 0 6px}.tag{font-size:12px;font-weight:bold;color:#21558a;background:#e7f0fc;padding:4px 8px;border-radius:6px}.off{color:#7a4c1f;background:#fff0d9}h3{font-size:13px;color:#456486;margin:13px 0 3px}p{margin:4px 0}article label{display:flex;gap:8px;margin-top:16px;color:#47617c}article input{width:auto}footer{margin:32px 0;color:#60728b;font-size:13px}.category{margin:0 0 25px}.category-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce4f0;padding:4px 0 8px;margin-bottom:12px}.category-head h2{font-size:23px;margin:0}.category-head span{color:#60728b;font-size:13px}[hidden]{display:none!important}article{padding:0;overflow:hidden}article details summary{list-style:none;padding:18px 20px;cursor:pointer}article summary::-webkit-details-marker{display:none}article summary:focus-visible{outline:3px solid #2b75c6;outline-offset:-3px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.card-title h3{font-size:19px;color:#172b4d;margin:12px 0 6px}.expand-icon{font-size:22px;color:#3977ac}details[open] .expand-icon{transform:rotate(45deg)}.card-summary{color:#4e627a}.details-link{display:inline-block;color:#245fa3;font-size:13px;font-weight:600;margin-top:10px}.card-detail{padding:0 20px 12px;border-top:1px solid #e8ecf3}.card-detail ol{padding-left:20px;margin-bottom:8px}.card-detail li{margin:9px 0}.card-detail li p{margin:3px 0}.detail-note{font-size:12px;color:#708199}article label{margin:0;padding:12px 20px;border-top:1px solid #e8ecf3}.grid{align-items:start}</style><body><header><p>FTC · BIOBUZZ / 37049-2</p><h1>现场测试 OpMode 手册</h1><p>按类别检索 · 点击卡片展开 · 记录检查状态</p></header><main><div class="notice"><b>现场安全边界</b><br>先确认急停、机械夹点、线束与电池；测试底盘时隔离投射机构。发射、瞄准及相关标定仅收录安全审查。标记 Disabled 的项目不是当前可直接运行的 OpMode。</div><div class="filters"><input id="q" placeholder="搜索 OpMode 名称、分类、组…"><div id="buttons"></div><p id="count"></p></div><div id="grid"><section class="category" data-section="基础诊断"><div class="category-head"><h2>基础诊断</h2><span>2 项</span></div><div class="grid"><article data-c="基础诊断" data-disabled="false" data-q="Clock Test Test 基础 基础诊断"><details><summary><div class="card-tags"><span class="tag">基础诊断</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Clock Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">INIT 即显示 Hub 时间，不需要 START。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>确认 Driver Station 与 Control Hub 正常连接。</p></li><li><strong>操作 / 检查</strong><p>从 Test 组选 Clock Test，按 INIT。</p></li><li><strong>结果判断</strong><p>检查 Time 是否与预期时间一致；若不同先校对时钟。</p></li><li><strong>停止条件</strong><p>此模式不会主动转动机构；无需 START，核对后结束。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="5"> 已完成安全检查</label></article><article data-c="基础诊断" data-disabled="false" data-q="Lumos Test Test 基础 基础诊断"><details><summary><div class="card-tags"><span class="tag">基础诊断</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Lumos Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">INIT，确认硬件映射无报错后 START。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>确保灯光模块接线与 HardwareMap 配置正确；隔离其它执行器。</p></li><li><strong>操作 / 检查</strong><p>选中 Lumos Test，INIT 后确认配置状态正常，START。</p></li><li><strong>结果判断</strong><p>查看灯光是否显示红色及 pos 遥测是否合理。</p></li><li><strong>停止条件</strong><p>颜色异常、设备缺失或线束发热立即 STOP。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="13"> 已完成安全检查</label></article></div></section><section class="category" data-section="底盘驱动"><div class="category-head"><h2>底盘驱动</h2><span>6 项</span></div><div class="grid"><article data-c="底盘驱动" data-disabled="false" data-q="Casablanca Pod Contact Tuner Calibration 底盘 底盘驱动"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Casablanca Pod Contact Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">自动动态测试可能驱动整车，先完成台架与低速安全验证。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>检查底盘支撑和定位轮是否安装牢固。</p></li><li><strong>操作 / 检查</strong><p>先进行静态检查与仿真；不直接运行高速或跳跃测试。</p></li><li><strong>结果判断</strong><p>记录轮组接触状态、机械松动及传感器异常。</p></li><li><strong>停止条件</strong><p>轮组离地、碰撞、反馈异常或失去控制立即停止。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="3"> 已完成安全检查</label></article><article data-c="底盘驱动" data-disabled="false" data-q="Casablanca Test Test 底盘 底盘驱动"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Casablanca Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">涉及整车路径与区域逻辑，先以独立底盘仿真验证。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>与整车区域逻辑有关；先隔离投射机构。</p></li><li><strong>操作 / 检查</strong><p>在仿真中检查场地与底盘行为，不运行完整比赛逻辑。</p></li><li><strong>结果判断</strong><p>观察安全区域、停止状态和定位报警。</p></li><li><strong>停止条件</strong><p>如果位置不可信，不进行实机路径测试。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="4"> 已完成安全检查</label></article><article data-c="底盘驱动" data-disabled="true" data-q="Forward Left Return Test Tests 底盘 底盘驱动 Disabled 已禁用"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag off">Disabled</span></div><div class="card-title"><h3>Forward Left Return Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">源码标记 @Disabled，当前不会在 DS 正常列表出现。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>源码处于 Disabled 状态，DS 不会正常显示。</p></li><li><strong>操作 / 检查</strong><p>不需要运行；作为旧测试的历史记录保留。</p></li><li><strong>结果判断</strong><p>确认当前 APK 与所检查源码版本一致。</p></li><li><strong>停止条件</strong><p>不要为使用本手册中的旧测试而移除 Disabled。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="7"> 已完成安全检查</label></article><article data-c="底盘驱动" data-disabled="false" data-q="Friction Calibration TeleOp Calibration 底盘 底盘驱动"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Friction Calibration TeleOp</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">先在完全隔离其他机构的底盘上检查定位器、急停、空旷场地；该测试含自动增力与高速旋转，不作为初次上电步骤。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>先确认独立底盘的定位反馈、急停与测试区域。</p></li><li><strong>操作 / 检查</strong><p>此项包含底盘运动；先做静态审查，不在初次上电或拥挤场地直接启动动态测试。</p></li><li><strong>结果判断</strong><p>记录定位是否正常、安全边界是否足够、停止功能是否可靠。</p></li><li><strong>停止条件</strong><p>异常运动或接近边界立即 STOP。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="8"> 已完成安全检查</label></article><article data-c="底盘驱动" data-disabled="false" data-q="Point To Point Drive Test Test 底盘 底盘驱动"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Point To Point Drive Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">涉及完整机器人对象；只做静态配置、仿真及独立底盘路径安全审查。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>此模式涉及整车对象；先确认投射机构隔离。</p></li><li><strong>操作 / 检查</strong><p>仅在仿真中预览安全路径，以及独立底盘的基础停止行为。</p></li><li><strong>结果判断</strong><p>检查是否出现越界、定位无效或意外运动。</p></li><li><strong>停止条件</strong><p>不执行含发射或瞄准功能的路径。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="16"> 已完成安全检查</label></article><article data-c="底盘驱动" data-disabled="false" data-q="TeleOp Heading Lock Autotuner Calibration 底盘 底盘驱动"><details><summary><div class="card-tags"><span class="tag">底盘驱动</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>TeleOp Heading Lock Autotuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">依赖整车硬件。先使用独立底盘验证传感器、方向和停止行为。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>确认独立底盘传感器连接与急停。</p></li><li><strong>操作 / 检查</strong><p>先检查静态航向读数与方向一致性；不用整车动态自动整定。</p></li><li><strong>结果判断</strong><p>记录读数是否稳定、有无通信错误。</p></li><li><strong>停止条件</strong><p>读数失效时停止，不继续动态整定。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="25"> 已完成安全检查</label></article></div></section><section class="category" data-section="定位与里程计"><div class="category-head"><h2>定位与里程计</h2><span>1 项</span></div><div class="grid"><article data-c="定位与里程计" data-disabled="false" data-q="Start Pose Finder Calibration 定位 定位与里程计"><details><summary><div class="card-tags"><span class="tag">定位与里程计</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Start Pose Finder</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">仅在独立底盘、无投射机构的情况下核对里程计坐标、起始方向和遥测。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>只在独立底盘、投射机构断开时做定位读数检查。</p></li><li><strong>操作 / 检查</strong><p>在台架与无动力移动中检查定位器是否随位移正常变化，不执行比赛定位确认。</p></li><li><strong>结果判断</strong><p>记录坐标方向、单位、读数与人工位置的偏差。</p></li><li><strong>停止条件</strong><p>出现定位跳变、无反馈或机构意外启动，立即停止。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="24"> 已完成安全检查</label></article></div></section><section class="category" data-section="Pedro AutoTune"><div class="category-head"><h2>Pedro AutoTune</h2><span>4 项</span></div><div class="grid"><article data-c="Pedro AutoTune" data-disabled="false" data-q="Mecanum Tuner Pedro AutoTune 底盘 Pedro AutoTune"><details><summary><div class="card-tags"><span class="tag">Pedro AutoTune</span> <span class="tag ">Pedro AutoTune</span></div><div class="card-title"><h3>Mecanum Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">支起独立底盘，确认轮组自由转动；检查 HardwareMap 的四个电机名称。按界面逐一确认对应电机和方向。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>独立底盘放在稳固支架上，四轮悬空。确认四个电机名称与 Robot Configuration 一致。</p></li><li><strong>操作 / 检查</strong><p>进入 Pedro AutoTune 的 Mecanum Tuner，依次填写四个轮位的 HardwareMap 名称；按界面逐项检查实际转动的轮位及方向。</p></li><li><strong>结果判断</strong><p>记录每个轮位与 Forward / Reversed 的对应关系。若轮位不一致先核对名称。</p></li><li><strong>停止条件</strong><p>轮组刮碰支架、异常运动或线束发热立即停止。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="33"> 已完成安全检查</label></article><article data-c="Pedro AutoTune" data-disabled="false" data-q="Pinpoint Tuner Pedro AutoTune 定位 Pedro AutoTune"><details><summary><div class="card-tags"><span class="tag">Pedro AutoTune</span> <span class="tag ">Pedro AutoTune</span></div><div class="card-title"><h3>Pinpoint Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">确认独立定位器的 HardwareMap 名称和实际 Pod 类型，按界面要求人工移动并观察读数。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>独立定位器固定牢靠，确认轮组可自由转动，标记原始位置。</p></li><li><strong>操作 / 检查</strong><p>进入 Pinpoint Tuner，填写真实 HardwareMap 名称和实际 Pod Type，按照界面提示人工移动无动力底盘并查看读数。</p></li><li><strong>结果判断</strong><p>确认 X/Y 方向、单位及起止读数一致；记录配置是否与实际硬件对应。</p></li><li><strong>停止条件</strong><p>若坐标跳变、通信异常或定位轮打滑，停止并检查安装与接线。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="34"> 已完成安全检查</label></article><article data-c="Pedro AutoTune" data-disabled="false" data-q="Foresight Tuner Pedro AutoTune 底盘 Pedro AutoTune"><details><summary><div class="card-tags"><span class="tag">Pedro AutoTune</span> <span class="tag ">Pedro AutoTune</span></div><div class="card-title"><h3>Foresight Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">依赖已验证的底盘及定位器；会产生运动，仅做仿真和独立底盘的安全审查。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>先检查独立底盘驱动和定位器。</p></li><li><strong>操作 / 检查</strong><p>该流程含运动自动测试；先检查界面与配置、在仿真核对安全区域。</p></li><li><strong>结果判断</strong><p>记录环境准备是否完成、硬件与配置是否匹配。</p></li><li><strong>停止条件</strong><p>不直接运行高速表征；定位或停止异常立即停止。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="35"> 已完成安全检查</label></article><article data-c="Pedro AutoTune" data-disabled="false" data-q="Tests Pedro AutoTune 底盘 Pedro AutoTune"><details><summary><div class="card-tags"><span class="tag">Pedro AutoTune</span> <span class="tag ">Pedro AutoTune</span></div><div class="card-title"><h3>Tests</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">Pedro 测试流程集合，独立底盘通过基础检查后才可在受控环境中验证。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>Pedro AutoTune 的测试流程集合；独立底盘完成基本安全核验。</p></li><li><strong>操作 / 检查</strong><p>先确认选中的子测试用途，仿真检查路线与停止条件。</p></li><li><strong>结果判断</strong><p>记录路径是否在预留区域内、停止功能是否正常。</p></li><li><strong>停止条件</strong><p>不运行超出测试区域或涉及其它机构的测试。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="36"> 已完成安全检查</label></article></div></section><section class="category" data-section="辅助机构"><div class="category-head"><h2>辅助机构</h2><span>2 项</span></div><div class="grid"><article data-c="辅助机构" data-disabled="false" data-q="Blocker Test Test 机构 辅助机构"><details><summary><div class="card-tags"><span class="tag">辅助机构</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Blocker Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">断电检查活动范围与夹点，隔离投射机构。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电，隔离其他动力与投射机构。</p></li><li><strong>操作 / 检查</strong><p>只检查可见机械结构、线束、夹点和防护状态。</p></li><li><strong>结果判断</strong><p>确认没有磨损、干涉或松动；不带载验证送料。</p></li><li><strong>停止条件</strong><p>发现卡滞或机械损伤时保持断电。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="2"> 已完成安全检查</label></article><article data-c="辅助机构" data-disabled="false" data-q="Shovel Test Test 机构 辅助机构"><details><summary><div class="card-tags"><span class="tag">辅助机构</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Shovel Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">确保铲子活动范围没有障碍，隔离投射机构；INIT/START 后 A 抬起、B 放下、X 切换（任一手柄）。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>将其他机构断开，确保铲子整个活动范围内无人、无物。</p></li><li><strong>操作 / 检查</strong><p>INIT 后查看 Shovel 状态；START 后短按 A 抬起、B 放下、X 切换。两个手柄均可。</p></li><li><strong>结果判断</strong><p>观察状态和 Command readback；Shovel positions 是命令读回，不是独立测得角度。</p></li><li><strong>停止条件</strong><p>卡滞、异常声音、动作与预期不符立即 STOP，断电检查。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="23"> 已完成安全检查</label></article></div></section><section class="category" data-section="Shooter"><div class="category-head"><h2>Shooter</h2><span>9 项</span></div><div class="grid"><article data-c="Shooter" data-disabled="false" data-q="Ballistics Calibration Calibration 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Ballistics Calibration</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="1"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="true" data-q="Full Max Velocity Test Test 安全审查 Shooter Disabled 已禁用"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag off">Disabled</span></div><div class="card-title"><h3>Full Max Velocity Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>源码标记 Disabled，不是可直接运行的模式。</p></li><li><strong>操作 / 检查</strong><p>仅作目录核对，不启用或运行。</p></li><li><strong>结果判断</strong><p>记录禁用状态与安全检查结果。</p></li><li><strong>停止条件</strong><p>不取消禁用。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="9"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Hood Tuner Tuning 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Hood Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="12"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Shooter Max Velocity Test Test 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Shooter Max Velocity Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="15"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="true" data-q="Shooter Autotune Calibration 安全审查 Shooter Disabled 已禁用"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag off">Disabled</span></div><div class="card-title"><h3>Shooter Autotune</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>源码标记 Disabled，不是可直接运行的模式。</p></li><li><strong>操作 / 检查</strong><p>仅作目录核对，不启用或运行。</p></li><li><strong>结果判断</strong><p>记录禁用状态与安全检查结果。</p></li><li><strong>停止条件</strong><p>不取消禁用。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="18"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Shooter Characterization Calibration 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Shooter Characterization</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="19"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Shooter Spot Tuner Calibration 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Shooter Spot Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="20"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Shooter Velocity Tuner Tuning 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Shooter Velocity Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="21"> 已完成安全检查</label></article><article data-c="Shooter" data-disabled="false" data-q="Shot Timing Tuner Calibration 安全审查 Shooter"><details><summary><div class="card-tags"><span class="tag">Shooter</span> <span class="tag off">仅安全审查</span> <span class="tag ">Calibration</span></div><div class="card-title"><h3>Shot Timing Tuner</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="22"> 已完成安全检查</label></article></div></section><section class="category" data-section="Turret"><div class="category-head"><h2>Turret</h2><span>11 项</span></div><div class="grid"><article data-c="Turret" data-disabled="true" data-q="AtanAlignTest 未指定 安全审查 Turret Disabled 已禁用"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag off">Disabled</span></div><div class="card-title"><h3>AtanAlignTest</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>源码标记 Disabled，不是可直接运行的模式。</p></li><li><strong>操作 / 检查</strong><p>仅作目录核对，不启用或运行。</p></li><li><strong>结果判断</strong><p>记录禁用状态与安全检查结果。</p></li><li><strong>停止条件</strong><p>不取消禁用。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="0"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Dual Axon Turret Test Test 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Dual Axon Turret Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="6"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Manual Turret Turn Tester Test 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Manual Turret Turn Tester</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="14"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Servo Test Test 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Servo Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="17"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turn Analog Test Test 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Turn Analog Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="26"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Angle Verification Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Angle Verification</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="27"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Center Calibration Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Center Calibration</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="28"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Encoder Test Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Encoder Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="29"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Feedback Probe Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Feedback Probe</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="30"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Plant Calibration Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Plant Calibration</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="31"> 已完成安全检查</label></article><article data-c="Turret" data-disabled="false" data-q="Turret Servo Test Tuning 安全审查 Turret"><details><summary><div class="card-tags"><span class="tag">Turret</span> <span class="tag off">仅安全审查</span> <span class="tag ">Tuning</span></div><div class="card-title"><h3>Turret Servo Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="32"> 已完成安全检查</label></article></div></section><section class="category" data-section="视觉与场地"><div class="category-head"><h2>视觉与场地</h2><span>2 项</span></div><div class="grid"><article data-c="视觉与场地" data-disabled="false" data-q="Hive Up Detector Test 安全审查 视觉与场地"><details><summary><div class="card-tags"><span class="tag">视觉与场地</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Hive Up Detector</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="10"> 已完成安全检查</label></article><article data-c="视觉与场地" data-disabled="false" data-q="Hive Vision Test Test 安全审查 视觉与场地"><details><summary><div class="card-tags"><span class="tag">视觉与场地</span> <span class="tag off">仅安全审查</span> <span class="tag ">Test</span></div><div class="card-title"><h3>Hive Vision Test</h3><span class="expand-icon" aria-hidden="true">＋</span></div><p class="card-summary">只做断电检查、确认机构已隔离，不执行发射、瞄准或相关标定。</p><span class="details-link">查看详细说明</span></summary><div class="card-detail"><ol><li><strong>准备</strong><p>断电并确认相关机构与运动部件隔离。</p></li><li><strong>操作 / 检查</strong><p>检查线束、固定件、防护和夹点；不启动发射、瞄准或标定。</p></li><li><strong>结果判断</strong><p>记录损伤、松动、急停及防护检查状态。</p></li><li><strong>停止条件</strong><p>若发现异常，保持断电，交由现场负责人处理。</p></li></ol><p class="detail-note">仅依据代码静态检查，不代表实机验收。</p></div></details><label><input type="checkbox" data-id="11"> 已完成安全检查</label></article></div></section></div><footer>依据 37049-2 main 源码静态检查 · f11ed55a · 2026-12-03<br>33 个 TeamCode/tests 源文件与 4 个 Pedro Procedure；仅记录源代码行为，不代表真机验收。勾选保存在当前浏览器。</footer></main><script>const cards=[...document.querySelectorAll('article')],q=document.querySelector('#q'),buttons=document.querySelector('#buttons');let cat='全部';const sections=[...document.querySelectorAll('.category')];function update(){let n=0;for(const c of cards){const show=(cat==='全部'||c.dataset.c===cat||(cat==='已禁用'&&c.dataset.disabled==='true'))&&c.dataset.q.toLowerCase().includes(q.value.toLowerCase().trim());c.hidden=!show;if(show)n++}for(const section of sections)section.hidden=![...section.querySelectorAll('article')].some(c=>!c.hidden);document.querySelector('#count').textContent=n+' 项'};for(const c of ["全部","基础诊断","底盘驱动","定位与里程计","Pedro AutoTune","辅助机构","Shooter","Turret","视觉与场地","已禁用"]){const b=document.createElement('button');b.textContent=c==='全部'?'全部 · '+cards.length:c+' · '+cards.filter(x=>c==='已禁用'?x.dataset.disabled==='true':x.dataset.c===c).length;b.classList.toggle('active',c===cat);b.onclick=()=>{cat=c;for(const x of buttons.children)x.classList.toggle('active',x===b);update()};buttons.append(b)}q.oninput=update;for(const x of document.querySelectorAll('[data-id]')){try{x.checked=localStorage.getItem('ftctest-'+x.dataset.id)==='1';x.onchange=()=>localStorage.setItem('ftctest-'+x.dataset.id,x.checked?'1':'0')}catch(e){}}update()</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FTC 37049-2 测试手册。对照源代码查找飞轮、云台、视觉、底盘和 Pedro AutoTune 的操作与结果。">
+<title>37049-2 · 现场测试 OpMode 手册</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><h1>37049-2 现场测试手册</h1>
+<p>33 个队伍测试 OpMode，其中 4 个默认禁用。另收录 4 个 Pedro 调试入口和 2 个 SDK 诊断工具。</p></div></header>
+<main class="wrap">
+<details class="guide"><summary>首次上车：从哪项开始，怎样让参数生效</summary><div class="guide-body">
+<p><strong>飞轮。</strong>换电机或接线后，先用 <a href="#MaxVelocityTest">Shooter Max Velocity Test</a> 分别确认 up 和 down 的方向与读数。换飞轮后，空载跑 <a href="#ShooterCharacterizationOpMode">Shooter Characterization</a>，回填参数，再用 <a href="#ShooterVelocityTunerOpMode">Shooter Velocity Tuner</a> 验证跟速；实投阶段用 <a href="#BallisticsCalibrationOpMode">Ballistics Calibration</a> 测距离表，或用 <a href="#ShotTimingTunerOpMode">Shot Timing Tuner</a> 测整轮用时。</p>
+<p><strong>云台。</strong>按实物选入口。连续旋转舵机配 REV 正交编码器，从 <a href="#TurretEncoderTestOpMode">Turret Encoder Test</a> 开始，再做 <a href="#TurretPlantCalibrationOpMode">Turret Plant Calibration</a>。双位置模式 Axon 从 <a href="#DualAxonTurretTestOpMode">Dual Axon Turret Test</a> 开始。仓库默认关闭比赛云台，各测试是否独立映射硬件见卡片。</p>
+<p><strong>视觉。</strong>仓库默认 <code>vision.enabled=false</code>。开启相机并保持连续采集后，先用 <a href="#HiveVisionTestOpMode">Hive Vision Test</a> 对照标签高度与相机姿态，再用 <a href="#HiveUpDetectorOpMode">Hive Up Detector</a> 判断面前这一侧哪种颜色朝上。</p>
+<p><strong>配置回填。</strong>需要持久化的比赛参数先填回 <a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/config/config.yaml">37049-2 的 config.yaml</a>，在机器人项目根目录运行 <code>./gradlew pushConfig</code>，成功后在 DS 重新 INIT 对应 OpMode。只改已有 YAML 参数通常无需重装 APK。Panels 的在线值和测试导出的 CSV/YAML 是否生效，见各卡的结果说明。</p>
+<p><strong>入口和单位。</strong>队伍测试在 Driver Station（DS）按卡片的英文名选择；Disabled 项须使用已启用并重新安装的代码版本。Pedro 调试从连接 Control Hub Wi-Fi 的浏览器打开 <a href="http://192.168.43.1:10158/">AutoTune</a>。飞轮字段带 RPM 字样时，本队控制器和日志通常以编码器 ticks/s 计；场地距离以英寸计。</p>
+</div></details>
+<div class="controls" hidden>
+<label class="search-label" for="q">查找测试</label>
+<input id="q" type="search" placeholder="输入名称、按键、配置字段或报错，例如 Never settled">
+<div id="filters" aria-label="筛选测试分类" role="group"></div>
+<p id="count" role="status"></p>
+</div>
+<section class="category" data-category="飞轮与弹道">
+<h2>飞轮与弹道</h2>
+<article id="MaxVelocityTest" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Shooter Max Velocity Test</span><span class="desc">单测 up、down，再双电机联动，看方向、编码器速度与升速时间。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>飞轮清空。此测试独立读取 Panels 的 name 与 name2，而且 INIT 就会查找两个电机。先将默认 shooter、shooter2 改为当前车的 up、down，即使只测一台也要填对两个名字。</p>
+<p>Panels 的 enabled 可选 SHOOTER1、SHOOTER2 或 BOTH。先选单台，targetVelocity 默认 1000 ticks/s。shooter1forward、shooter2forward 分别控制两台的方向，当前比赛配置为 up 正向、down 反向。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 后检查配置，按 START 就会加速到 targetVelocity。无需先按 A。目视飞轮转向，在 Panels 遥测查看两个带正负号的 encoder 读数及各自 power；这些运行读数只发送到 Panels。未选中的电机断电自由滑行，它的编码器仍可能随共轴飞轮转动。</li>
+<li>手柄 1 按 X 锁定停转。等飞轮停稳，切换 enabled 测另一台，再测 BOTH。按 A 从停机状态重新开始计时，按 Y 清零峰值并重新计时；A 不清峰值。测试间可按 X 并等待滑停；要退出 OpMode，按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Flywheel Velocity 取两个编码器速度绝对值的较大者，Peak Velocity 为本次清零后的峰值，Time to 95% 为首次达到目标 95% 的时间，未达到时显示短横。要判断某台反馈是否正常，应看该台 encoder 行。</p>
+<p>这个测试给 Hub 下发速度目标，沿用 Hub 已有的速度 PIDF；单一的 1000 ticks/s 目标不能测出全功率极限。方向和测试数值均不会写回 config.yaml。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/MaxVelocityTest.java#L26">查看对应源码</a>
+<a href="#MaxVelocityTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-15">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-MaxVelocityTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShooterCharacterizationOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Shooter Characterization</span><span class="desc">空载扫功率、测阶跃，取得前馈、速度环增益与飞轮恢复参数。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>空飞轮、无球，先确认 up/down 同向驱动同一个飞轮且反馈编码器有读数。预留约 1–3 分钟；每个档位最长等 20 秒，未稳定较多时会更久。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>DS INIT 查看配置加载结果，START 后按手柄 1 的 A 启动。随后保持机构空载，程序自动从 25% 扫到 100% 功率，共 11 档。看 Velocity 和 Spread of last 3 means；最近三个连续有效的 1 s 窗口均值跨度 ≤10 ticks/s 才算稳定；每窗口需至少 20 个样本，采样间隔超过 0.25 s 会打断连续性。</li>
+<li>扫完自动先稳定在 40%，再跳到 85% 记录速度响应。等待电机停转和 CHARACTERIZATION COMPLETE。提前按 STOP 会中断本次采样，可能没有本次文件。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>先看 Points fitted、Fit RMS error、Fit worst error 和 Never settled。超时档位会列出并剔除，稳定但速度不超过 20 ticks/s 的档位也会剔除；有效点少于 3 个会 ABORTED，本次可能已写原始 CSV，但不会刷新 JSON 摘要。先检查接线、反馈编码器或卡滞再重测。</p>
+<p>将确认有效的 ks、pidf.p/i/d/f 手动写入 shooter，用新轮的 vMax extrapolated 核对 max_rpm（应不高于额定电压下可达的全功率速度）。这些值供 use_ftc_pid=false 使用；开启 Hub 速度环时使用 motor_pidf。</p>
+<p>阶跃有效且延迟精度通过时，再录入 kick.wheel_tau_sec 和 sensor_lag_sec。出现 Step test failed 或延迟精度警告就重测；新轮尚无可信参数时可把 wheel_tau_sec 设为 0 关闭 kick。正常有阶跃读数时核对两条 Raw readings。/sdcard/FIRST/teamcode/ 下的 shooter_characterization.json 会覆盖旧摘要，shooter_sweep_*.csv 和 shooter_step_*.csv 为各次原始曲线；没有阶跃样本时不会生成阶跃 CSV。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShooterCharacterizationOpMode.java#L49">查看对应源码</a>
+<a href="#ShooterCharacterizationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-19">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShooterCharacterizationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShooterVelocityTunerOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Shooter Velocity Tuner</span><span class="desc">用 Panels 改目标速度，验证比赛控制器的稳态误差和升速表现。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>清空飞轮，打开 Panels 的 ShooterVelocityTunerOpMode。INIT 创建比赛用 Shooter，并用 shooter.constant_rpm 重置 targetRPM（当前为 1000）。字段名虽写 RPM，项目控制量均为编码器 ticks/s。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>需要从静止开始时，在 INIT 之后把 Panels 的 targetRPM 改为 0。按 START 后每个循环立即跟踪该输入，无需手柄按键。</li>
+<li>在 Panels 输入要验证的速度，待速度趋稳，依次测试常用近射和远射速度。看 Target Velocity、Shooter Velocity、Velocity Error 和 Motor Command；Panels 另显示 PID、Integral、Feedforward 各项。把 targetRPM 改为 0 停转，或按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>比较实际速度能否进入并保持在比赛的供球速度区间，以及升速是否明显过冲。当前首次允许供球的区间约为目标的 97%–103%；本测试只转飞轮，不主动送球。高于 max_rpm 的请求会限幅，应以 Target Velocity 为准。</p>
+<p>该模式用于验证当前配置与记录表现，targetRPM 的在线修改不会保存为比赛参数。需要调整闭环时，修改 config.yaml 中当前控制模式对应的增益并重新 INIT 再测。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShooterVelocityTunerOpMode.java#L21">查看对应源码</a>
+<a href="#ShooterVelocityTunerOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-21">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShooterVelocityTunerOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShooterSpotTunerOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Shooter Spot Tuner</span><span class="desc">手推或自动到定点，锁住车身试投并记录命中位置和飞轮速度。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>使用完整机器人、定位与比赛射球机构。把车放在红方复位角，车尾贴观众墙、车身左侧贴红方墙、车头朝场地后墙。INIT 将当前位姿设为 teleop.poses.red.reset。准备比赛用球与接球区。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>START 后显示 RELAXED，底盘零功率浮动。可把车推到想测试的位置并手动对准 CELL。需要重新对位时，推回复位角，在 RELAXED 按手柄 1 BACK 重置里程计。</li>
+<li>也可用方向键自动去配置的定点：↓ 红 A、↑ 红 B、← 蓝 A、→ 蓝 B。到达后显示 HOLDING；若显示 NO CLEAR ROUTE，按 B 放松底盘再手推。</li>
+<li>按 A 锁住按下当刻的车身位姿，使用 shotRpm 启动飞轮，达到供球条件后进球。此操作不会自动转云台寻找最近的 CELL。可在 Panels 在线修改 shotRpm（ticks/s），观察命中并看 Shot gate、实测/目标速度。按 B 停射并放松底盘，换位置重复。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>在 SHOOTING 状态、按 B 之前记录 REPORT 的 x、y（in）、heading（°）、最近 CELL 与距离、rpm，以及 Flywheel 行的 manual_rev_power。最近 CELL 由云台轴到各朝上开口的几何距离计算。按 B 后 Flywheel 行的目标和 manual_rev_power 都变为 0。手动将选定点填到对应联盟的 shoot_a 或 shoot_b；需采用此手动预转速度时，使用 shotRpm / shooter.max_rpm 的比例。程序不保存报告。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShooterSpotTunerOpMode.java#L48">查看对应源码</a>
+<a href="#ShooterSpotTunerOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-20">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShooterSpotTunerOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="BallisticsCalibrationOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Ballistics Calibration</span><span class="desc">在红方 CELL A 前逐距离试投，导出对应球种的距离—速度表。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>在完整场地标定。红方靠观众侧的 CELL A 翻到朝上。车尾贴观众墙、左侧贴红墙，放在红方复位角；准备同一种比赛用球。INIT 默认 POLLEN，只有启用 nectar_enabled 时才能用手柄 1 RB 切换到 NECTAR。当前车只启用 POLLEN，没有可调 hood。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>按 START。程序依次请求 20、24、28、32、36、40 in（云台轴到开口中心）。在 WAYPOINT PROMPT 核对坐标与航向：按 A 同意自动绕 HIVE 行驶，B 跳过。越界或无绕行路径的点会自动跳过。</li>
+<li>到点后可用左摇杆前后/横移、右摇杆水平旋转来微调。自动移动最多等待 20 秒；中途超时仍可能进入人工调节，所以先核对 Actual Distance to CELL 和车身位姿。</li>
+<li>用右肩键 RB 吸球，X 切换预转。按住 RT（&gt;0.3）以当前固定速度瞄准并试投，松开结束该次发射；若已开预转，松开后飞轮继续转。松开 RT、RB 后用 LB 或 LT 停吸球和发射。</li>
+<li>↑/↓ 每按一次增减 50 ticks/s，→/← 增减 10，Y 恢复本距离的起始值。起始速度优先来自所选球的旧表，否则用 preferred_shot_rpm。检查 Gate 1 (Flywheel)、转速和实际命中；调节时保留对准要求，跳过弹道解有效性门槛。</li>
+<li>重复装球、试投、观察。位置和速度确认后，松开此前按钮，再按 A 接受此点，或按 B 跳过。逐点重复；完成屏出现 DONE 后按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>保存用的是接受时实测距离、固定 hood 列 0、设定飞轮速度（ticks/s）。仅接受点会按距离排序进入弹道表，插值至少需要两个不同距离。每个调节端点接受或跳过即刷新 /sdcard/FIRST/teamcode/shot_table_pollen.yaml 或 shot_table_nectar.yaml；同类再次运行会覆盖，重跑前取走结果。</p>
+<p>将输出中对应球种的 pollen_points 或 nectar_points 替换到 shooter.shot_table；使用实测行验证所启用球种后再设置 calibrated: true。生成文件不会修改比赛配置。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/BallisticsCalibrationOpMode.java#L32">查看对应源码</a>
+<a href="#BallisticsCalibrationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-1">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-BallisticsCalibrationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShotTimingTunerOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Shot Timing Tuner</span><span class="desc">按掉速事件数球，测量从起转到整轮出完并恢复的用时。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>INIT 查看模式说明和 Load before each shot。当前 shooter.timing_tuner.bench_mode=true，手动将车对准接球区，云台保持空闲，以 constant_rpm 固定转速测试，预装屏显数量的球（当前默认 4）。START 会直接开始第一轮。</p>
+<p>切换到距离模式需将 bench_mode 改为 false 并重新加载，先完成弹道表并开启 calibrated。车身静止，但程序按距离设置虚拟位姿，云台可能转动且会实投。当前候选距离为 24、30、36、42、48 in，超出标定射线的值跳过，其余限制在当前表的最小与最大距离间。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>按 START，先看 SPINNING UP，再看 READY、FEEDING、Balls this shot。程序从起转计时，飞轮就绪后用掉速事件计球；要求数目的球都被检测到、最后一次掉速恢复且飞轮重新就绪后自动停机。</li>
+<li>手柄 1 的 LT 越过 trigger_threshold（当前 0.3）可中止当前试投并停掉飞轮和进球。无预设超时，如果实物已出完但计数不足，按 LT，不要继续空等。空闲时用 ↑/↓ 调预期球数（1 至库存容量），X 切换吸球装填。左摇杆按下可降低掉速检测阈值，右摇杆按下可升高；当前每次 0.5 个百分点。对照 Dip now / deepest 与实物，漏计时试降阈值，多计时试升阈值，随后重新装入相同数量的球复测。</li>
+<li>观察数量与实物是否一致，记录 MEASURED RUN TIME、First ball、Last ball。空闲时松开再扣 RT 可重做当前距离；A 只接受已完成的有效时长，B 在空闲时跳过。距离模式后续各点重新装球后扣 RT；台架模式仅有一个点。看到 Done — PRESS STOP 后停止。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>MEASURED RUN TIME 包含起转、全部出球和末球后飞轮恢复，单位 ms。完成试投会刷新跟踪数据，按 A 后该组才进入结果表。文件位于 /sdcard/FIRST/teamcode/，重跑前保留上一轮。</p>
+<p>台架模式写 shot_timing_bench.yaml；距离模式写 shot_time_table.yaml，将接受的距离与时间对复制到 auto.shot_time_points。两种模式都写 shot_timing_log.csv，可对照 ball、velocity、feeding 等字段查漏计。摇杆改动仅本次生效。当前 auto.shot_window_enabled=false，自动程序的按窗口结束条件还需该开关启用。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShotTimingTunerOpMode.java#L28">查看对应源码</a>
+<a href="#ShotTimingTunerOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-22">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShotTimingTunerOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="HoodTunerOpMode" data-category="飞轮与弹道" data-disabled="false">
+<details>
+<summary><span><span class="name">Hood Tuner</span><span class="desc">点动名为 hood 的位置舵机，确定可用端点。需要装有可调 hood。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>这个独立测试在 INIT 硬编码查找名为 hood 的标准位置舵机。37049-2 当前比赛配置为空、无可动 hood，现车可跳过；另装有该机构且已在 RC 硬件配置中命名为 hood 的车才可运行。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 就会令舵机移动到 shooter.ballistics.min_hood_servo_pos。确认机构有活动空间后按 START。手柄 1 的 ↑/↓ 每次增加/减少 0.01，→/← 每次增加/减少 0.001。每步需松开再按；软件总限位为 0–1。</li>
+<li>A 回到配置的低角位置，B 到高角位置。当前两值分别为 0.85 和 0.0，低角与高角是机构角度两端。逐步调整，以实物运动方向和机械端点确认可用位置，然后 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>记录两端的 Target Servo Position，按需要手动更新 min_hood_servo_pos、max_hood_servo_pos。Actual Servo Position 来自 Servo.getPosition()，只反映 SDK 记录的舵机位置指令，不能验证机构实测角度。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/HoodTunerOpMode.java#L12">查看对应源码</a>
+<a href="#HoodTunerOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-12">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-HoodTunerOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShooterAutotuneOpMode" data-category="飞轮与弹道" data-disabled="true">
+<details>
+<summary><span><span class="name">Shooter Autotune</span><span class="desc">旧版起转功率、全速和比例增益测试，现行流程使用 Shooter Characterization。</span></span><span class="kind">TeleOp · Calibration · <span class="off">Disabled</span></span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>源码标有 @Disabled，当前安装包的 DS 菜单中不可选。现行表征入口是 Calibration 组的 Shooter Characterization。以下为保留旧版行为，供比对历史记录。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>在有此历史入口的版本，清空飞轮，INIT → START → 手柄 1 按 A。程序先缓升功率测起转点，再满功率运行 4 秒测最高速度，最后对 constant_rpm 逐档试 kP。</li>
+<li>等待 AUTOTUNE COMPLETE，记录 Max Observed Vmax、Tuned kS、Tuned F 和 Tuned kP，再按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>旧程序仅显示建议写入 shooter.ks、pidf.p、pidf.f 的数值，无自动保存。源码弃用说明指出搜索步长偏大，可能选中零增益，失败回退的增益也可能造成强烈振荡。当前机器人使用 Shooter Characterization 生成的结果。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShooterAutotuneOpMode.java#L24">查看对应源码</a>
+<a href="#ShooterAutotuneOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-18">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShooterAutotuneOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="FullMaxVelocityTest" data-category="飞轮与弹道" data-disabled="true">
+<details>
+<summary><span><span class="name">Full Max Velocity Test</span><span class="desc">旧车的两台收球电机和一台飞轮同时以 80% 功率运行，读取三路速度。</span></span><span class="kind">TeleOp · Test · <span class="off">Disabled</span></span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>此旧 TeleOp 标有 @Disabled。程序固定查找 DcMotorEx 设备 intakeFront、intakeMid、shooter；37049-2 的配置使用 intake、feeder、up、down。先核实端口、机构和电机方向，若需修改测试类，应在移除注解后重新构建、安装 RC。只改 YAML 的电机名不会改变这里的查找。</p>
+<p>清空球路，让三台被测电机能自由转动。这个测试将三台都设为 REVERSE，零功率行为均为 BRAKE。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选 Full Max Velocity Test 并 INIT。若提示找不到设备，核对 RC 活动硬件配置中的名字与测试绑定后再试。</li>
+<li>按 START，三台电机同时持续输出 0.8 功率。手柄没有启停或调速按钮；等读数趋稳后，同时抄下 DS 的 intake Front、intake Mid、shooter。</li>
+<li>按 DS STOP 结束。需要比较重复性时，重新 INIT、START，在相近电池状态下记录同样三项。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>三项是编码器速度（ticks/s），保留符号。测试没有计算峰值、RPM 或 100% 功率极限，也不会保存文件；记录的是三台电机同时以 80% 功率运行时的读数。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/FullMaxVelocityTest.java#L10">查看对应源码</a>
+<a href="#FullMaxVelocityTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-9">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-FullMaxVelocityTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="云台与编码器">
+<h2>云台与编码器</h2>
+<article id="TurretEncoderTestOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Encoder Test</span><span class="desc">连续旋转舵机＋正交编码器，手转核方向，点动验证正负功率并捕获行程。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>仅适用于 CR 舵机加正交编码器。先确认真实硬件，设置 turret.enabled = true、dual_position.enabled = false、quadrature_encoder.quadrature_enabled = true。仓库的编码器读 feeder 口，配置值 8192 counts/rev，传动比和反向需按装配核对。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>将云台指向正前方再按 INIT，程序在构造云台时记下编码器零点。若屏幕提示配置不符，START 会直接结束，修正后重新 INIT。</li>
+<li>松开扳机手转，确认逆时针转动时 Turret angle 增大。START 后若需重设零点，回到正前方点手柄 1 方向键下；同时会清除已记录的端点和方向判定。</li>
+<li>在行程中部轻压 RT 给正功率，松开看 Last push，再轻压 LT 给负功率并松开。功率按 (RT − LT) × turret.max_power_output 计算；判定要等松开或改变方向后才更新。</li>
+<li>两扳机松开，用手分别转到两个机械端，各点 A 采一次。B 清除本轮方向和端点记录，方向键下则还会重新校零。用 DS STOP 结束。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>先保证手动逆时针时角度增加，再判驱动。MATCHES 表示实际角变化与功率同号，INVERTED 提示核对 turret.servo_direction_inverted；NO_MOTION 是未测到位移，先查反馈、Power blocked、Fault 和两舵机是否互顶，再核对单侧 cr_*_reversed。</p>
+<p>Low stop / High stop 给出本轮按 A 捕获角度的最小/最大值；记录后可据实核对 travel 配置。程序不会保存端点或改方向。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretEncoderTestOpMode.java#L12">查看对应源码</a>
+<a href="#TurretEncoderTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-29">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretEncoderTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurretPlantCalibrationOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Plant Calibration</span><span class="desc">在连续旋转云台上测正反向起动功率和速度响应，得到控制参数。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>适用连续旋转舵机与已校准的云台角度反馈。仓库默认 turret.enabled = false，需要用实际 CR 机构并启用；dual_position.enabled = true 时此项直接退出。先确认正负方向、机械限位与有效反馈，把云台放到中部并留出双向行程。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 可在 Panels 检查 stictionRampRate（默认每秒 0.05 功率）、breakawayMoveDeg（1.5°）、测量功率 0.18/0.28/0.40，以及 desiredTimeConstantSec（0.20 秒）。三档功率应高于起动阈值并能在本机行程内测试。</li>
+<li>START 自动执行。先看 MEASURING STICTION：按正负两个优先方向从零缓升功率，观察 Moved 与真实位移；再看 MEASURING PLANT GAIN：三档命令交替选有余量的方向，默认先稳定 0.20 秒，再计时 0.35 秒。靠近软限位会截短测量。</li>
+<li>需要整项中止时按 DS STOP。手柄 1 的 B 只在各测量循环里被读取，可能跳过当前采样后继续下一段；中断或未实际运动的试次应重新运行。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>检查各档实际速度及 Plant gain K。若全为 0、未真正起动或被端点截短，输出不足以填写配置。出现 CONTROL LOOP IS INVERTED 时先复核编码器正向与 turret.servo_direction_inverted，修正后重跑。</p>
+<p>可靠试次会显示建议的 turret.ks_positive、ks_negative、kv = 1/K 和 pidf.p = 1/(K × 期望时间常数)，初始 i、d、f 均为 0；按屏幕字段手工抄到配置，再用角度验证测试复查。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretPlantCalibrationOpMode.java#L43">查看对应源码</a>
+<a href="#TurretPlantCalibrationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-31">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretPlantCalibrationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurretAngleVerificationOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Angle Verification</span><span class="desc">对照目标、云台反馈与独立 IMU，检查角度误差和到位时间。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>用于比较云台反馈角、目标角和安装在云台上的独立 IMU。固定底盘，云台先对正；要实际驱动，先确认 turret.enabled 和本车机构配置。模拟方案需 turnanalog，独立参考为 turnImu；检查配置中的 IMU 安装方向。</p>
+<p>仓库默认关闭云台。turnImu 缺失时程序可能继续显示 0°，缺少 turnanalog 时 Raw Analog Voltage 也会显示 0；这两项不能当作有效测量。Analog Encoder (Measured) 实际读取所选云台反馈，正交模式下读的是正交角。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 读 Encoder Angle At Init 与 ENCODER CONFIG WARNING。START 后输出为 IDLE。云台对正时点手柄 1 的 A，同时重置 IMU yaw 参考、将目标设为 0°并开始保持。</li>
+<li>点方向键上/下使目标 +5°/−5°，左/右分别 +15°/−15°。X = +30°，B = −30°，Y = 0°。每次等 Settling Time 出数再改目标；本测试将命令限制在 ±45°，机构配置还可进一步限幅。</li>
+<li>在 Panels 可调 p、i、d、f、maxPower，每轮同步至 Turret；对同一幅度做正反两次验证。LT 压过 0.2 退出保持；发生故障先检查机构，按 RB 退出闭环并清故障，之后重新按目标键才能保持。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Target vs Measured Error 是目标减反馈角；Encoder vs IMU Error 是反馈与 IMU 相对角差的绝对值。分别看跟踪误差和传感器一致性，Settling Time 是切换目标或重新保持后首次到达子系统容差的时间。</p>
+<p>遇到异常核对 Power Blocked、Encoder Within Travel、Raw Analog Voltage 和故障原因。参数调整只在运行时使用；若要保留，手动更新对应配置并重新 INIT。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretAngleVerificationOpMode.java#L22">查看对应源码</a>
+<a href="#TurretAngleVerificationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-27">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretAngleVerificationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ManualTurretTurnTest" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Manual Turret Turn Tester</span><span class="desc">用扳机手动转动云台或切换到目标角保持，观察角度和限位。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>用于已启用的连续旋转舵机云台与角度反馈；还会创建 Pedro Follower，因此底盘定位硬件也要可初始化。仓库默认 turret.enabled = false。若是双位置 Axon，检查动作请用 Dual Axon Turret Test；本程序的双位置分支只更新目标，没有调用写出位置的 periodic()。</p>
+<p>让云台物理正前方对应零位。Panels 的 turn_degrees 默认 +60°，可先改成机构能安全达到的小角度。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 读取配置、建立以 (0,0,0) 为初值的定位。正交编码器以 INIT 时姿态为零。</li>
+<li>START 后先核对 Turret Angle；需要校零时保持机构在中心，点手柄 1 方向键下并松开。它把当前编码器读数设为本次零点。</li>
+<li>确认没有 Zero refused for driving 提示，点方向键右，把 turn_degrees 发给云台。松开后控制循环仍追踪该目标。可在 Panels 修改角度，再点右发送；回中可把参数设为 0 再点右。用 DS STOP 结束。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>比较 Turret Angle 与 Target Angle。目标会被夹到配置的机械行程；出现零位/量程警告时，方向键右不会接受新目标。检查零点、反馈和行程后再试。</p>
+<p>方向键下只调整本次运行的零点。此测试显示角度，不保存参数或轨迹。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ManualTurretTurnTest.java#L12">查看对应源码</a>
+<a href="#ManualTurretTurnTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-14">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ManualTurretTurnTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="DualAxonTurretTestOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Dual Axon Turret Test</span><span class="desc">先分别检查两只位置模式 Axon，再验证双舵机同动和第四线反馈。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>用来逐只检查双 Axon MK2 位置舵机，再验证两只同时动作。RC 配置中左、右舵机分别叫 turnservo1、turnservo2，第四线模拟输入叫 turnAnalogLeft、turnAnalogRight。两侧齿轮保持啮合，确认机构能从装配位置移至各自中心。</p>
+<p>此项独立于比赛云台开关。仓库的左右中心命令分别为 0.260、0.406，PWM 为 500–2500 µs。首次使能会直接发出所选舵机的中心命令。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 看 Selection = NONE、两侧 PWM 关闭并有反馈读数；START 后先松开手柄 1 的 LB。</li>
+<li>按 A 选左侧，按住 LB 使能。等 Left PWM 变为 true，再轻点方向键右/左，令命令偏移增加/减少。仓库值每按一次 0.025，累计最多 ±0.16；记下该侧命令、电压变化和实际转向。</li>
+<li>松开 LB 关闭 PWM，按 B 选右侧，按住 LB 重复。每次重新选侧都会把偏移归零；连续使能 3 秒会自动关闭，松开再按 LB 可重新使能。</li>
+<li>两边中心、转向均确认后，松开 LB，按 X 选双侧，再按住 LB 小步往返，观察两侧是否带动机构同向。松 LB 停输出；按 Y 会同时关闭两侧并清空选择，再次试验需重新选侧。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>对照 Left/Right command / volts 和各自的 PWM 状态判读；未通电侧也可能被齿轮带转。若两侧互顶，松 LB，重新检查装配中心和 left_reversed / right_reversed。</p>
+<p>屏幕显示轴反馈电压，未换算为云台角度。X 允许双侧点动，不会写入 pair_verified，也不会自动标定行程或保存结果。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/DualAxonTurretTestOpMode.java#L12">查看对应源码</a>
+<a href="#DualAxonTurretTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-6">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-DualAxonTurretTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurnAnalogTest" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turn Analog Test</span><span class="desc">单独观察左 Axon 第四线电压和极值，有 CR 输出时可用扳机点动。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>左 Axon 反馈线按 AnalogInput 映射到 turret_servo_test.left_analog_name，当前为 turnAnalogLeft。可选驱动端按 CRServo 查找 turret.cr_servos.cr_left_servo_name（当前 turnservo1）；位置模式 Axon 可只做模拟量读数。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 检查 AnalogInput 是否 connected，以及程序是否识别到 CRServo。若报 MISSING ANALOG INPUT，核对设备类型、名称和端口，重新 INIT。</li>
+<li>START 后让被测轴在允许的行程内缓慢移动，观察 Raw Voltage、Normalized Position 和 Angle。装有匹配的 CRServo 时可用手柄 1 RT 正转、LT 反转，阈值为 0.05，同时按时 RT 优先。松开扳机停止；没有 CRServo 时可在允许的机械条件下手动改变角度。</li>
+<li>点按并松开 A，将 Min/Max 同时重置到当前电压；再扫一遍所需范围并记录 Min Voltage Observed 和 Max Voltage Observed。持续按住 A 会在每一帧重置。完成后按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>显示角度按电压 ÷ 3.3 V × 360° 换算，表示这一路模拟输入的单圈读数；没有应用炮塔传动比、零偏或多圈展开。记录电压范围和转动时的变化方向。该测试不会保存校准值。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurnAnalogTest.java#L10">查看对应源码</a>
+<a href="#TurnAnalogTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-26">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurnAnalogTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurretFeedbackProbeOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Feedback Probe</span><span class="desc">用独立转台 Pinpoint 与 Hub 原始模拟量找出反馈线，保存 CSV。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>用于找出 Axon 第四线实际接在哪个 Hub 模拟口，并辨认反馈方向。需要 turnservo1、turnservo2（ServoImplEx）及安装在云台上的专用 turnpinpoint。仓库默认 turret.turn_pinpoint_enabled = false，只有该诊断 Pinpoint 确实接好并启用才运行。</p>
+<p>无需为四个模拟口逐一命名。INIT 就会覆盖 /sdcard/FIRST/turret_probe.csv；如要比较上次采样，先将旧文件拷出。单侧微动默认以位置命令 0.5 为起点，和 Dual Axon Turret Test 的左右中心不同。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 将两侧 PWM 关闭并重置转台 Pinpoint。底盘静止，缓缓手转云台，观察 Turret yaw 与 CH、EH 模块各 a0–a3 的电压。记下随 yaw 稳定变化的通道、变化方向及是否有回绕。</li>
+<li>START 后点手柄 1 的 A 单测舵机 1，或 B 单测舵机 2；每次另一只均释放。程序依次给中位 1 秒、中位 +0.002、中位、中位 −0.002、中位，后四段默认各 0.6 秒，完成后关闭 PWM。</li>
+<li>微动中按 Y 或相对本次起始 yaw 偏移超过默认 10° 会中断并释放两侧。完成两侧后用 DS STOP 关闭日志。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>按 CSV 的 phase = hand / servo1 / servo2 对比 yaw、cmd、pwm 和每路电压。结合单侧动作起始时哪条线先变化判断归属；固定命令后反馈停住或持续变化，可辅助核对位置/连续模式。</p>
+<p>日志位于 /sdcard/FIRST/turret_probe.csv。无有效 yaw、通道始终不动或两路无法区分时，核对固定方式和接线后重测。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretFeedbackProbeOpMode.java#L37">查看对应源码</a>
+<a href="#TurretFeedbackProbeOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-30">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretFeedbackProbeOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurretServoTestOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Servo Test</span><span class="desc">借助转台 Pinpoint 测位置舵机的映射、间隙与双侧跟踪误差。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>双位置舵机台架表征：turnservo1、turnservo2 和装在云台上的 turnpinpoint。仓库默认 turret.turn_pinpoint_enabled = false；接好该独立传感器并启用后使用。底盘静止，确认云台有双向空间。</p>
+<p>此程序自己的 CENTER_1、CENTER_2 和点动用 NEUTRAL 都默认 0.5，不会读取 Dual Axon Turret Test 的 0.260/0.406。先在 Panels 核对待测姿态允许的命令；区分两只舵机的中心与共用 NEUTRAL。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 时双侧释放，转台 Pinpoint 归零；START 后可在云台对正且静止时点手柄 1 方向键上重置 yaw。要重新定零，之后也重新测两侧拟合。</li>
+<li>点 A 测 1 号、完成后点 B 测 2 号，各自单独上电。程序先到该侧 CENTER，随后按 中心−DELTA → 中心 → 中心+DELTA → 中心 走一遍，默认 DELTA = 0.03。看转向、回差和 90% 阶跃时间；动作过小会中止并释放。</li>
+<li>要测更宽范围，可分别点方向键左/右，单测 1/2 号，从中心慢扫两端再回中，用整个有效行程重新拟合。LB/RB 则分别让 1/2 号绕 NEUTRAL 分多次微动探测两端并尝试回中，输出每步转角与脱离静摩擦的命令偏移；此分支不生成两侧配合用的拟合。</li>
+<li>本轮两侧各有有效拟合后按 X，同时驱动双侧，从当前 yaw 分方向扫。默认每步 1°、间隔 0.25 秒，目标最大绝对值 75°；命令超出 [0,1] 或连续两步跟踪误差超 5°会结束该方向。Y 中止动作并释放，DS STOP 结束。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>单侧看命令增大时 yaw 的符号、单位位置对应转角、backlash、非线性与响应时间。双侧看 range、两端结束原因、following error rms / worst。区分达到软件幅度上限、舵机命令用尽和跟踪丢失，只有最后一种提示可能出现机械阻挡。</p>
+<p>若提示先测 A/B、位移太小或拟合失败，先检查反馈/中心/啮合，再重新单测。结果只存在本次 DS 遥测，退出前抄录；程序不会改配置。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretServoTestOpMode.java#L41">查看对应源码</a>
+<a href="#TurretServoTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-32">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretServoTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TurretCenterCalibrationOpMode" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Turret Center Calibration</span><span class="desc">手动标记单路模拟编码器的两端和中心，求零位与电压跨度。</span></span><span class="kind">TeleOp · Tuning</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>这是单路模拟反馈的机械零位和行程标定。需要 RC 配置中可作为 CRServo 打开的左舵机（仓库名 turnservo1）和模拟输入 turnanalog；双 Axon 第四线或正交编码器使用其他测试。程序只给映射的左 CR 舵机持续写 0，先确认整个云台能被手动转动。</p>
+<p>若已独立量出总机械行程角，在 Panels 填 knownTotalTravelDeg。默认 0 会沿用配置的 degrees_per_volt；limitSafetyMarginDeg 默认每侧留 3°。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 检查设备可用。出现 Missing CRServo 或 Missing AnalogInput 时，核对 RC 设备类型和名称再 INIT。</li>
+<li>START 后手动将云台轻转至正向机械端，静止后点手柄 1 的 A 记录电压，再松开。</li>
+<li>手动转至负向机械端，点 A 并松开；再转回两端之间的大致中间位置，第三次点 A。第三点用于选择实际走过的电压圆弧，精确中心由两端计算。</li>
+<li>在完成页记录输出；采错任意点，点 B 从正向端开始重做。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>核对 Positive Stop、Negative Stop、Marked Center、Computed Center Voltage、Total Span 和实际机构。按 PASTE INTO config.yaml 抄录 turret.travel.min_angle / max_angle，以及 analog_encoder 的 zero_voltage、degrees_per_volt、min_voltage、max_voltage、full_scale_voltage。</p>
+<p>结果只显示在 DS。若 knownTotalTravelDeg 为 0，本次独立测得的是电压中心与跨度；角度范围依赖原有每伏度数。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TurretCenterCalibrationOpMode.java#L20">查看对应源码</a>
+<a href="#TurretCenterCalibrationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-28">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TurretCenterCalibrationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ServoTest" data-category="云台与编码器" data-disabled="false">
+<details>
+<summary><span><span class="name">Servo Test</span><span class="desc">用手柄 1 扳机点动左侧 CR 舵机，检查输出与转向。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>此项专用于连续旋转舵机，按 CRServo 类型映射 turret.cr_servos.cr_left_servo_name，当前名称为 turnservo1。若 37049-2 的原车 Axon 仍为位置模式，应使用位置舵机测试。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 确认看到正反转提示，START 后用手柄 1 逐渐扣 RT 正转，松开停止，再逐渐扣 LT 反转。扳机超过 0.1 才动作，两边同时超过阈值时 RT 优先。</li>
+<li>边操作边看 Direction 和 Servo Power，并目视所接舵机的方向。松开两扳机再按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Servo Power 显示扳机原始比例，实际功率还乘以 turret.max_power_output（仓库值 0.5）。此项单独驱动左侧 CR 舵机，不能据此确认双舵机同步或角度反馈。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ServoTest.java#L8">查看对应源码</a>
+<a href="#ServoTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-17">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ServoTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="视觉与场地">
+<h2>视觉与场地</h2>
+<article id="HiveVisionTestOpMode" data-category="视觉与场地" data-disabled="false">
+<details>
+<summary><span><span class="name">Hive Vision Test</span><span class="desc">看 CELL 的相对位置、高度和 UP/DOWN，用已知姿态检查相机安装参数。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>当前仓库 vision.enabled=false。先开启 vision.enabled 并保持 vision.continuous=true，推送配置后重新 INIT。默认源为 LIMELIGHT，硬件名 limelight、pipeline 0；在设备上确认该管线能识别 BIOBUZZ 的 AprilTag。若用 WEBCAM，核对 vision.camera_name，当前为 Webcam 1。</p>
+<p>让相机看到一个已知朝上的 CELL，再准备一个已知朝下的 CELL 作对照。确认相机相对车体的前移、左移、离地高度、偏航和仰角与 vision.camera 一致。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选择 Hive Vision Test 并 INIT，即开始轮询。无需操作手柄或移动底盘。先核对首行 mount 和 up &gt;= 阈值，再让相机对准已知 CELL。</li>
+<li>读 CELLS seen 和对应的联盟、CELL A/B、UP/DOWN、height、fwd、left、range 及 found 百分比。换至另一已知高度或距离再读一次。fwd/left 以机器人为参照，height 是距地高度，range 是水平距离，单位均为英寸。</li>
+<li>使用 Webcam 时，可把 raw detections 的单标签或 cluster 及 cam x/y/z 与上述机器人坐标对照。Limelight 只提供按 CELL 汇总的数据，其 raw detections 显示 0。START 后显示逻辑相同，按 STOP 关闭相机。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>高度达到屏幕阈值显示 UP。Webcam 使用 hive.up_height_threshold_in，Limelight 使用 vision.limelight_up_height_threshold_in；当前均为 48.9 in。Limelight 的高度取该 CELL 可见标签位置的平均值，建议用实际已知朝向的 CELL 核对。</p>
+<p>NO CAMERA 时检查启用开关、所选相机类型和硬件名；有 mount 行但 CELLS seen 始终为 0 时核对 continuous、视野和管线。Webcam 看到单个标签但没有带位姿的已识别 CELL cluster 也会显示 0。测试不自动写回安装参数。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/HiveVisionTestOpMode.java#L21">查看对应源码</a>
+<a href="#HiveVisionTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-11">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-HiveVisionTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="HiveUpDetectorOpMode" data-category="视觉与场地" data-disabled="false">
+<details>
+<summary><span><span class="name">Hive Up Detector</span><span class="desc">把相机对准 HIVE 的一侧，观察标签颜色、近期可见性和上下层判断。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>默认关闭视觉。将 vision.enabled、vision.continuous 均设为 true 并让配置生效。按 camera_source 连接已配置的 Limelight 或 Webcam，Limelight 需要能检出 CELL 标签的管线。机器人保持静止，相机面向 HIVE 的单侧。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选择 Hive Up Detector，按 INIT 后即可读结果，不需要 START 或手柄。把该侧 CELL 的标签放入视野，观察顶部的 BLUE IS UP 或 RED IS UP。</li>
+<li>换一个已知阵营的侧面再测。转动视角或遮住标签后等待 hive.max_observation_age_ms，当前为 400 ms；同一窗口内先后出现的两色都可能算作可见。</li>
+<li>对照下方每个 CELL 的 upper/lower、离地高度、水平距离、识别百分比和 last seen。START 后继续相同的轮询，按 STOP 关闭相机。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>顶部回答的是相机所面对的这一侧哪种颜色朝上，依据是近期见到的标签颜色。下方 upper/lower 才使用高度阈值区分同一颜色的两个 CELL。</p>
+<p>BOTH COLOURS VISIBLE 时将视野收窄至一侧，待旧观察超时再读。NO HIVE TAGS IN VIEW 表示当前没有近期有效标签；NO CAMERA 则先检查视觉开关和设备名。测试只输出遥测。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/HiveUpDetectorOpMode.java#L27">查看对应源码</a>
+<a href="#HiveUpDetectorOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-10">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-HiveUpDetectorOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="底盘与定位">
+<h2>底盘与定位</h2>
+<article id="StartPoseFinderOpMode" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">Start Pose Finder</span><span class="desc">从地垫基准交点起步，选择联盟和 CELL，手动开到配置的起点。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>将车的旋转中心放在从观众墙和红方墙各数两块地垫的缝线交点，车头指向蓝方墙（场地 +X，0°）。INIT 固定把这里设为 (field.size_in/3, field.size_in/3, 0°)，当前两坐标约 47.17 in。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选 Start Pose Finder 并 INIT。手柄 1 十字键左选 RED、右选 BLUE，上选 CELL A、下选 CELL B，默认 RED / CELL A。读 Config start pose 核对所选比赛起点；START 后也可以改选。</li>
+<li>按 START。用左摇杆前后／横移、右摇杆左右转向，以车体坐标手动慢移（默认每轴最大 0.35）。看 Move 的场地 ΔX / ΔY 和 Distance to start，将车开到目标。Bearing 是场地坐标中的目标方向；最后对照 Raw follower pose 与 Raw start pose 的第三项调整车头。</li>
+<li>实际位置和车头都对齐后，点 A 将当前 follower 位姿赋为该起点。下一轮查看 Raw follower pose 和 Move，再按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>A 只改写本次运行的里程计坐标，并不会驱动车到位、保存到 YAML 或把起点传给下一场自动。按下后距离接近零属于赋值结果；定位误差应在按下前用地面标记核对。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/StartPoseFinderOpMode.java#L27">查看对应源码</a>
+<a href="#StartPoseFinderOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-24">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-StartPoseFinderOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="PointToPointTestOpMode" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">Point To Point Drive Test</span><span class="desc">从红方复位角单站试跑或连续巡航 14 站，记录位置和朝向误差。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>在具有双方完整场地空间的场上进行。把机器人推到 RED 复位角：后沿贴观众墙，左侧贴红方墙，车头朝场地后方。程序会从红方配置创建整车，并以 teleop.poses.red.reset 初始化里程计。</p>
+<p>这个测试允许路线越过中线，靠墙站点会自动向内留出车体间隙；摆好场上 HIVE，清出测试涉及的其他区域。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选 Point To Point Drive Test 并 INIT。用手柄 1 十字键上／下循环选站，看 &gt; 提示和站点坐标。INIT 期间底盘不行驶；若实体车已经贴好复位角，可在空闲时点 BACK，把里程计重新赋为红方复位角。</li>
+<li>START 后做单站测试：空闲时按 A 去所选站点。按 Y 则驶向留出墙边间隙的复位角附近。行驶中看 Route、Status、Pose，Panels 可查看规划路线。</li>
+<li>做全场测试时，空闲状态点 X。按顺序经过红方三个 AUTO 起点（Up、Down、Park Only），红方 shoot_b、park、flower、shoot_a、start，蓝方相同五个点，最后回到复位角附近，共 14 站。到站后默认保持 1000 ms 再继续，Panels 的 tourDwellMs 可调。</li>
+<li>运行中点 B 取消单次行程或整轮巡航，底盘保持当前位姿。需重新校正时，先使实体车准确贴回复位角，再在空闲状态点 BACK；需要退出时按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>arrived at … 后显示到达时相对实际规划终点的位置误差（in）和朝向误差（°）。NO CLEAR ROUTE 表示规划器判断路线会撞 HIVE 或墙并跳过该点；巡航会继续下一站。</p>
+<p>tour complete 表示遍历完列表，巡航日志同时列出抵达与跳过记录。要复核整轮，先抄下或拍下结果再开新一轮，点 X 会清空上一轮记录。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/PointToPointTestOpMode.java#L43">查看对应源码</a>
+<a href="#PointToPointTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-16">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-PointToPointTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="CasablancaTest" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">Casablanca Test</span><span class="desc">在蓝方查看驾驶输入怎样经过区域保护、平滑和航向修正。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>使用底盘和 Pedro 定位，实车摆到 BLUE 侧起点。INIT 会把 casablanca.heading_tuner.calibration_pose 从 RED 坐标绕场地中心镜像到 BLUE，并直接设置为初始位姿。Panels 的场地图可以同时打开。</p>
+<p>Panels 中的 CasablancaTest.rawDirectDrive 默认 false，fieldcentric 默认 false。两个变量均可在运行时修改；做同一路段对照时保持 fieldcentric 设置一致。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 后 START，手柄 1 左摇杆前后驱动、左右横移，右摇杆左右转向。先在空地低速平移，再转向并松开右摇杆；看 Robot Pose 与实际朝向是否一致。</li>
+<li>在 TELEOP DRIVE + CASABLANCA 模式对照 Cubic Input 与 Adjusted Output。靠近场地保护区边缘时看 Gap to zone、Protect flags、Protect state 与 RotSafety，观察程序是否缩小、修正或限制了输入。</li>
+<li>在空旷位置把 rawDirectDrive 切为 true，用相同摇杆动作看 Raw Stick Input 与底盘反应。此模式绕过 Casablanca 和摇杆立方曲线。恢复 false，松杆后按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Robot Pose 给出英寸与角度；Gap to zone 是机器人包围框到保护区的有符号轴向间距。对照输入输出和 Protect state 可区分摇杆曲线、保护逻辑及转向修正的作用。WARNING 在已给出明显平移输入、调整后幅值很小时显示。该测试没有自动合格判定或配置输出。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/CasablancaTest.java#L25">查看对应源码</a>
+<a href="#CasablancaTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-4">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-CasablancaTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="FrictionCalibrationOpMode" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">Friction Calibration TeleOp</span><span class="desc">测前进、横移及旋转的起动功率，区分静止起转与行进中起转。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>使用装好 Pinpoint 的比赛底盘，四轮接触比赛地垫。给前进、横移和整车旋转留空间；X 测试会以 0.5 前进功率行驶，当前按里程计相对起点位移超过 48 in 结束移动检测；仍需留刹停余量。之后还会原地全功率旋转。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选 Friction Calibration TeleOp，INIT 后确认屏幕列出 A / B / X，再按 START。按键按下就会选中测试，点按后松开，避免返回菜单时再次触发。</li>
+<li>手柄 1 点 A 测前进 kS X，点 B 测横移 kS Y。每次从零逐步增加功率，观察 Current Power、Current Velocity 和 Sustained Motion Frames。默认速度超过 1.0 in/s 且连续 5 帧即记录功率、停车并返回菜单。若车在动、里程计一直没有速度，按 DS STOP。</li>
+<li>为车前方腾出整条通道，再点 X，一次自动跑完三段：静止起转并测 Rot Static；以 0.5 功率前进，测直行晃动后逐步增加转向并测 Rot Moving（正向角速度需连续超过 0.05 rad/s 与两倍直行晃动峰值中的较大者，默认 5 帧）；停车后全功率原地旋转并记录 Max Omega。各段自动衔接，X 不是逐段确认键。</li>
+<li>回到 Select a test 查看 Last Results。将需要的读数抄下再按 STOP；可从菜单重复任一方向的测量。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>将实测 X、Y、Rot Static 对应填入 casablanca.friction.x、.y、.rot；有效的 Rot Moving 对应 casablanca.heading_lock.ks_moving。出现 Rot Moving NOT MEASURED 表示前进位移用尽仍未确认转向，保留原 ks_moving 再复测。</p>
+<p>Max Omega 单位为 rad/s。Suggested rotation_lookahead_time 按 0.45 / Max Omega 给出，配置位置是 sentinel.rotation_lookahead_time；Max Omega 为 0 时显示的 0.075 s 是回退值。仅抄录实际跑过的项目，菜单其余项可能为初始零值。参数需要手动写入 config.yaml、运行 ./gradlew pushConfig，再重新 INIT。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/FrictionCalibrationOpMode.java#L13">查看对应源码</a>
+<a href="#FrictionCalibrationOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-8">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-FrictionCalibrationOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="TeleopHeadingAutotuneOpMode" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">TeleOp Heading Lock Autotuner</span><span class="desc">按住 A 运行双向航向阶跃，按稳定时间筛选 TeleOp 的 P、D。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>在 DS 的 Place robot at 所示位姿摆车。仓库默认是 (20, 72, 90°)，距 HIVE 有空隙并可双向原地转动。先确认活动硬件配置中名为 pinpoint 的设备就绪；测试通过比赛整车的 Casablanca 航向锁执行。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>选 TeleOp Heading Lock Autotuner 并 INIT，核对 Place robot at 和 Status。若显示 Stopped 及配置错误，先修正 casablanca.heading_tuner，再重新 INIT。</li>
+<li>按 START，先松开 A，再持续按住手柄 1 的 A。程序覆盖上次结果，从配置的标定位姿重置里程计，按 P、D 网格逐组测试；默认 4 × 4 组、I=0，每组做 +10° 和 −10° 两次阶跃。</li>
+<li>在静止等待和双向测试期间一直按住 A，观察 Testing TeleOp lock、Error / overshoot。松开 A、按 B 或 DS STOP 会中断。传感器状态、采样间隔、位移漂移、旋转范围和 HIVE 保护也会触发中断。</li>
+<li>等 Status=Search complete 后松 A 并抄写结果。需要复测时将车放回标定位，松开再按住 A；新一轮会清除上一轮的最佳值。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>程序按正反方向中较慢的稳定时间评分，选择两向均通过且最差时间最短的一组。当前参数要求误差 ≤2.5°、角速度 ≤5°/s，试验结束时已连续稳定 0.4 s；超调超过 3° 会淘汰本次阶跃。</p>
+<p>读 p、i=0、d 和 Worst settling time。若想中途查看已测结果，松开 A 或按 B，使程序保留在结果页。Interrupted (…) 显示中断原因，只报告已完整通过双向测试的最佳组合；No passing bidirectional candidate 表示没有可抄的组合。采用的值手动写入 casablanca.heading_lock.pid，运行 ./gradlew pushConfig 后重新 INIT；对应 TeleOp 航向锁。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/TeleopHeadingAutotuneOpMode.java#L21">查看对应源码</a>
+<a href="#TeleopHeadingAutotuneOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-25">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-TeleopHeadingAutotuneOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="CasablancaJumpAutotuneOpMode" data-category="底盘与定位" data-disabled="false">
+<details>
+<summary><span><span class="name">Casablanca Pod Contact Tuner</span><span class="desc">观察员判断定位轮有没有离地，双方向试跑筛选底盘加减速时间。</span></span><span class="kind">TeleOp · Calibration</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>在 Calibration 组选择 Casablanca Pod Contact Tuner。需要可运行的整车、已就绪的 pinpoint 和一名能看清里程计轮是否离地的观察员。INIT 的 Tilt sensor 会显示实际倾角来源，Pinpoint 固件低于 3 时改用配置的 Hub IMU。</p>
+<p>在 casablanca.jump_tuner.trial_axis 选 FORWARD、STRAFE 或 TURN。当前默认 FORWARD、平移功率 0.5、转向功率 0.2。按屏幕 Place at 摆车，当前纵向起点为 (20, 72, 90°)，横移测试在同处将车头转至 0°。清空两个方向的通道，单次行程上限含刹停为 48 in。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>START 后先松开手柄 1 的 A。看 Next trial 的轴和正负方向，人工复位到 Reposition to，保持车身静止。</li>
+<li>按住 A 采静止基线，持续按住直到加速、保持、减速和停车结束。观察 Travel 与 Tilt / rate peaks，同时由观察员盯住里程计轮。运行中发现轮子离地按 X；提前松 A、按 B 或按 STOP 会中止。</li>
+<li>停车出现接触判定提示后先松开 A、X、Y，再按 Y 确认全程贴地，按 X 报告离地，观察不清按 B 丢弃并重试。</li>
+<li>每次手动把车摆回起点，松开再按住 A 运行下一次。一个候选值要先通过正向、再通过反向。程序不会自动开回去。持续到 Search 显示 COMPLETE 或 FAILED，然后按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>只抄屏幕 Copy into 区域中已通过双向验证的 increase_time 和 decrease_time，写入 casablanca.smoothing 对应的 forward、strafe 或 turn。Candidate 是尝试中的数值。结果只覆盖屏幕标出的输入功率，程序不会回写配置。</p>
+<p>没有通过的正反向组合时不产生推荐值。Incomplete 会显示漂移、刹停距离不足、超时等原因；按实际原因复位再试。Calibration stopped 表示需要处理硬件或配置并重新 INIT。IMU 峰值供诊断，正常完成后的接触结论来自观察员。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/CasablancaJumpAutotuneOpMode.java#L29">查看对应源码</a>
+<a href="#CasablancaJumpAutotuneOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-3">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-CasablancaJumpAutotuneOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ForwardLeftReturnTest" data-category="底盘与定位" data-disabled="true">
+<details>
+<summary><span><span class="name">Forward Left Return Test</span><span class="desc">沿三段路径前进、左移、斜向返回，量实际回位偏差。</span></span><span class="kind">Autonomous · Tests · <span class="off">Disabled</span></span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>这是 Autonomous，组名 Tests，源码标有 @Disabled。移除注解并重新构建、安装 RC 后才会出现在自动菜单。准备 Pedro 底盘和 Pinpoint，在地面标出起点及车头朝向，留出前进 20 in、再向左平移 10 in 和斜向返回的车体空间。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>机器人对齐起点，选 Forward Left Return Test 并 INIT。当前位姿被赋为 (0, 0, 0°)，DS 会显示 Ready。</li>
+<li>按 START 后立即自动走三条直线，无需手柄。Step 1 到 (20, 0)，Step 2 到 (20, 10)，Step 3 从该点沿斜线回 (0, 0)，三段目标朝向均为 0°。</li>
+<li>各段在 follower 报告结束后自动切换。观看 DS 的 Step、X、Y、Heading；到 Step 4、Finished=true 后比较实体车和起点标线，按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Finished 仅表示三段跟随流程已走完。用终点读数和实际偏离量分别判断里程计及回位表现；程序没有合格阈值或文件导出。重跑前将车放回同一标记并重新 INIT。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ForwardLeftReturnTest.java#L17">查看对应源码</a>
+<a href="#ForwardLeftReturnTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-7">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ForwardLeftReturnTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="AtanAlignTest" data-category="底盘与定位" data-disabled="true">
+<details>
+<summary><span><span class="name">AtanAlignTest</span><span class="desc">在多个位置原地转车头，看朝向是否对准同一个场地点。</span></span><span class="kind">TeleOp · <span class="off">Disabled</span></span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>这个 TeleOp 在源码中标有 @Disabled。要复现旧测试，先移除该注解并重新构建、安装 RC。准备四轮底盘与 Pinpoint，在空旷地面标出一个可观察车头指向的目标点。</p>
+<p>INIT 把当前位置设为 (72, 72, 0°)。按这个局部坐标摆放目标，或在 Panels 的 AtanAlignTest 中设置 GOAL_X、GOAL_Y（默认 129、132，单位 in）。面板里的 X、Y 未被运行逻辑读取。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>START 后，手柄 1 左摇杆前后／横移、右摇杆左右转向。先把车开到一个能看清目标的地方，松开摇杆。</li>
+<li>在 follower 空闲时点按 A。程序用按键当时的位置计算朝向，并保持当时的 X、Y，仅调整车头方位。若从默认起点原地测试，车头应从 0° 逆时针转约 46.5°。</li>
+<li>点按 B 返回手动驾驶。换一个位置再按 A，比较两次车头能否分别指向同一目标；DS STOP 结束。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>观察车头方向和原地保持效果。这个测试没有运行时误差遥测、自动通过判定或参数写盘；可用地面标线比较实际方向。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/AtanAlignTest.java#L14">查看对应源码</a>
+<a href="#AtanAlignTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-0">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-AtanAlignTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="辅助机构">
+<h2>辅助机构</h2>
+<article id="BlockerTestOpMode" data-category="辅助机构" data-disabled="false">
+<details>
+<summary><span><span class="name">Blocker Test</span><span class="desc">单独点动挡球舵机，记录实际能放行和挡住球的位置。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>将挡球舵机按位置舵机配置为 intake.blocker_servo_name（当前 blockerServo），并核对 blocker_reversed。此测试直接按名称取舵机，即使比赛配置 blocker_enabled=false 也要求有该设备。当前开/关预设 0.0 / 0.5 都是待实测值。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 时查看 Configured open / closed。START 后先看 Position 显示 not commanded；未操作前不发送位置。内部调整的起点是已配置的打开值。</li>
+<li>用手柄 1 点按方向键 ↑/↓ 每次增减 0.01，点按 RB/LB 每次增减 0.05，命令被限制在 0 至 1。边看机构边寻找放行和挡住球所需的位置，各记录一次 Position。</li>
+<li>A、B 分别直接调用当前配置的打开、关闭值。改好配置后可以重新 INIT、START，用 A/B 复验两个端点。按 STOP 退出。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>按实际放行/挡球状态，将两次记录的值分别手动填入 intake.blocker_open_position、intake.blocker_closed_position。Position 是发给舵机的位置命令；程序不测机械角度，也不写 YAML。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/BlockerTestOpMode.java#L10">查看对应源码</a>
+<a href="#BlockerTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-2">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-BlockerTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="ShovelTestOpMode" data-category="辅助机构" data-disabled="false">
+<details>
+<summary><span><span class="name">Shovel Test</span><span class="desc">切换双舵机铲子的升降、断力，检查两侧方向及动作后 PWM 状态。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>将 shovel.enabled 设为 true 并推送配置。当前仓库默认为 false；两侧位置舵机名称为 left 和 right。核对左右反向、基准位置及铲子可运动范围。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 看 Shovel 和 Shovel positions (0-1)。有效配置下无命令时会关闭两侧 PWM；START 本身也不会使铲子动作。若为 Disabled 或显示配置错误，先修正后重新 INIT。</li>
+<li>START 后任一手柄点 A 抬起、B 放下，或点 X 切换。刚启动时第一次按 X 为放下。观察两侧是否同向完成实际抬起和放下。</li>
+<li>看 Command readback 的两侧位置与 PWM 状态。每次按键只在 shovel.powered_ms 内出力（当前 500 ms），随后 PWM 关闭；再次按同一端点可重新出力。按 STOP 关闭输出。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>对照 Shovel positions 的左右升降预设、Command readback 与实物。接口回读的是已发出的命令，实际角度需现场测量。若只有一侧方向或端点不对，核对该侧 reversed、reference_position 和公共偏移。测试不写配置。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ShovelTestOpMode.java#L10">查看对应源码</a>
+<a href="#ShovelTestOpMode">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-23">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ShovelTestOpMode" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="基础诊断">
+<h2>基础诊断</h2>
+<article id="ClockTest" data-category="基础诊断" data-disabled="false">
+<details>
+<summary><span><span class="name">Clock Test</span><span class="desc">在 INIT 时读取一次 Control Hub 本地时间。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>无需外接硬件。如要核对 Control Hub 的时钟，准备一个已对时的参考设备。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>在 Test 组选 Clock Test 并按 INIT，立即读取 Time，格式为年-月-日 时:分:秒.毫秒。</li>
+<li>把显示时间与按 INIT 当时的参考时钟对照。START 后循环为空；要获取新的时间样本，按 STOP 并重新 INIT。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>Time 是 Robot Controller 系统在 INIT 瞬间的本地日期时间。程序不计时、不调时，也不会生成日志文件。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/ClockTest.java#L9">查看对应源码</a>
+<a href="#ClockTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-5">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-ClockTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="LumosTest" data-category="基础诊断" data-disabled="false">
+<details>
+<summary><span><span class="name">Lumos Test</span><span class="desc">输出固定红色，用实际灯色和舵机命令值核对指示灯。</span></span><span class="kind">TeleOp · Test</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>将 goBILDA RGB 指示灯接入舵机 PWM 口，硬件配置类型为 Servo，名称必须为 light。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 完成硬件映射后按 START，不用按手柄。程序循环写入 RED；支持 ServoImplEx 的端口还会设置 500–2500 µs PWM 范围并启用输出。</li>
+<li>同时观察指示灯和遥测 pos，记下实际颜色，最后按 STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>正常组合是指示灯呈红色、pos 约为 0.277。pos 是舵机接口返回的命令位置，颜色需要目测。这个 OpMode 只发红色命令，没有切色按键。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/tests/LumosTest.java#L7">查看对应源码</a>
+<a href="#LumosTest">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-13">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-LumosTest" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="Pedro AutoTune">
+<h2>Pedro AutoTune</h2>
+<details class="guide"><summary>怎样进入 AutoTune 并启动子测试</summary><div class="guide-body">
+<p>电脑连接 Robot Controller 的 Wi-Fi，在浏览器打开 http://192.168.43.1:10158。机器人运行的 APK 需包含 37049-2 的 Tuning.java。</p>
+<p>在网页选择 Procedure。本车注册 Mecanum Tuner、Pinpoint Tuner、Foresight Tuner、Tests 四项；填表按 Submit，准备就绪按 Continue，由 AutoTune 在机器人上启动临时 Pedro Tuning 阶段；无需另到 Driver Station 逐项选名并按 INIT/START。手动结束的阶段用网页 Stop OpMode。</p>
+<p>初次上车可先用 Mecanum Tuner 对轮位，再用 Pinpoint Tuner 对定位轴。用 Tests 的 Driving、Pose 或 Localization 检查方向后，再让 Foresight Tuner 自动驱动底盘。</p>
+<p>做路径验收时进入 Tests，在 Test 字段中选具体项目。本页列出的 14 个英文名称均是这个字段的选项。</p>
+<p>Tuner 会展示测量结果。要在比赛程序中使用，手动填回本车的 robot/config/config.yaml，运行 ./gradlew pushConfig，再重新初始化使用配置的程序。Tests 只验证行为。</p>
+<p>本车定位工厂固定为 Pinpoint。仓库内的 OTOS、OctoQuad、TwoWheel、ThreeWheel、ThreeWheelIMU 工具类未在此入口注册。</p>
+<p><a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java">本车注册代码</a> · <a href="https://github.com/Pedro-Pathing/AutoTune/blob/v1.0.3/Tuning/src/main/java/com/pedropathing/tuning/autotune/Procedure.java#L81-L100">AutoTune 启动实现</a></p></div></details>
+<article id="Mecanum-Tuner" data-category="Pedro AutoTune" data-disabled="false">
+<details>
+<summary><span><span class="name">Mecanum Tuner</span><span class="desc">用网页逐个转动四轮，识别轮位与前进方向。</span></span><span class="kind">AutoTune 网页</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>把底盘架稳，让四个麦轮都能自由转动。先辨认车头和四个轮位，准备逐一观察哪个轮子动、朝哪个方向转。</p>
+<p>打开 Pedro AutoTune 的 Mecanum Tuner。在 Mecanum Motor Names 填当前生效的 HardwareMap 名称。仓库配置为左前 FL、右前 FR、左后 BL、右后 BR，大小写要一致。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>提交四个名称，确认 Motor Directions。程序按左前 Front Left、右前 Front Right、左后 Back Left、右后 Back Right 依次测试。</li>
+<li>在当前轮的页面点 Continue，Hub 自动启动这一步，按所填名字选中的电机以 0.5 功率持续转动。对照交互示意图确认轮位和图中的前进转向，观察清楚后点网页上的 Stop OpMode 结束本轮，电机归零。</li>
+<li>在表单的 Did the … motor spin? 回答实际转动的是否是这个轮位。轮位正确时，在 Which way did the motor spin? 里按观察选 Forward 或 Reversed，并提交进入下一轮。若选否，程序终止整项测试；核对接线端口、DS 配置名称和表单后重跑。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>四轮都完成后会列出四个名称、四个方向以及一段 MecanumConfig 示例。将实测名称和方向分别填入 config.yaml 的 pedro.drivetrain 下四组 *_motor / *_direction，方向值使用 FORWARD 或 REVERSE。</p>
+<p>界面只显示结果。修改 YAML 后运行 ./gradlew pushConfig，再重新 INIT 使用底盘配置的模式。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/MecanumTuner.java#L12">查看对应源码</a>
+<a href="#Mecanum-Tuner">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-33">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-Mecanum-Tuner" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="Pinpoint-Tuner" data-category="Pedro AutoTune" data-disabled="false">
+<details>
+<summary><span><span class="name">Pinpoint Tuner</span><span class="desc">手推前进、左移并原地旋转，测定定位轮方向与偏移。</span></span><span class="kind">AutoTune 网页</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>定位轮着地，前向轮接 Pinpoint X、横向轮接 Y。准备能直推和绕车体中心转半圈的区域；若使用自定义轮，再铺一条已量好的直线。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>进入 AutoTune → Pinpoint Tuner。在 Setup 填 Robot Configuration 的 HardwareMap Name，并按实物选 Pod 类型。本车配置是 pinpoint 和 FOUR_BAR；SWING_ARM 与 CUSTOM 用于其他轮型。</li>
+<li>只有 CUSTOM 才会出现 Custom Scalar Identification。填精确的推行距离（默认 48 in），启动该阶段，将车直推到标记后按 Stop。</li>
+<li>启动 Forward Direction Identification，保持车头方向不变，手推车向正前方；停住、按 Stop。下一阶段 Strafe Direction Identification 同样启动，改为手推车向正左方，再停住、按 Stop。</li>
+<li>启动 Offsets Identification，在原地围绕车体旋转中心逆时针转满 180°，停住后按 Stop。这里的 Stop 结束当前采样，让网页计算结果。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>记录网页的 name、podType、xPodDirection、yPodDirection、xPodOffset、yPodOffset。在 pedro.localization 下填写 pinpoint_name、pod_type、x/y_pod_direction 和 x/y_pod_offset（英寸）。推配置后可用 Pose Test 对照前推 X 增加、左推 Y 增加。</p>
+<p>方向阶段根据按 Stop 前最后一次位移的正负判定；没推动车也会显示 FORWARD。CUSTOM 另产生 ticksPerUnit，但本车 Constants.localizerConfig() 只从 YAML 读取标准 Pod 枚举，需另接入自定义分辨率才能应用。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/PinpointTuner.java#L14">查看对应源码</a>
+<a href="#Pinpoint-Tuner">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-34">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-Pinpoint-Tuner" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="Foresight-Tuner" data-category="Pedro AutoTune" data-disabled="false">
+<details>
+<summary><span><span class="name">Foresight Tuner</span><span class="desc">运行 FULL 全套表征，或展开查看 4 个单阶段重测入口。</span></span><span class="kind">AutoTune 网页</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>四个轮位与方向、Pinpoint 的轴向与单位已核对。选开阔场地，正前、左侧及滑行越过终点的区域均需留出空间。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>进入 AutoTune → Foresight Tuner，在 Stage 选 FULL 做整套。单项重测可选 STRAFE_BRAKING、FORWARD_TRANSLATIONAL、STRAFE_TRANSLATIONAL 或 HEADING。</li>
+<li>按所选阶段填 Distance（in）或 Velocity（in/s），每次启动前按提示放好车。程序会主动驱动；中途发现走错轴，立即停止该阶段。</li>
+<li>依照下方对应 Stage 的流程进行。单项重测开始时会重新读取配置，如网页弹出 Config，先核对列出的配置问题。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>每个结果按对应的 pedro.motion、braking、translation、heading 或 feedforward 字段手动回填。程序将无效测量或超时报给网页，阶段名用于定位问题；失败阶段的数据不应作为标定结果。</p>
+<h3>Stage 下拉选项（5 项）</h3>
+<details class="sub" id="Foresight-Tuner-FULL">
+<summary>FULL</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>入口为 Foresight Tuner → Stage。按场地放好距离标记；各阶段分别以启动时的位置为零。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>选 FULL。第一次 Distance 默认 48 in。按提示分别启动 Max Forward Velocity、Max Strafe Velocity：机器人先后在两次测试中全功率向前、向左行驶，越过目标距离停驱动，车可能继续滑行。</li>
+<li>在 Velocity 填实际可达到的速度，默认 30 in/s。分别启动 Forward Deceleration、Strafe Deceleration；程序达到速度后撤掉驱动，记录滑行减速到约 1 in/s 的过程。</li>
+<li>接着启动 Heading Braking（多档速度交替转动和制动）与 Heading Tuner（原地短时旋转）。接下来制动 Distance 默认为 36 in，低于 15 in 将按 15 in 执行。按提示分别跑 Forward Braking 和 Strafe Braking，两段均会来回移动。</li>
+<li>最后依次运行 Forward Translational 和 Strafe Translational，底盘将分别在纵向和横向短时加速。整套完成后打开结果并记录数值。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>两轴最高速度和自然减速度填 pedro.motion。heading kP 填 pedro.heading.pid.p；三个方向的 linear/quadratic 系数分别填 pedro.braking.heading、forward 和 strafe。</p>
+<p>两轴 Primary kP 对应 pedro.translation 对应轴的 large_error_pid.p，Secondary 对应 small_error_pid.p。coast kV 和 brake kV 分别填 pedro.feedforward.coast_kv、brake_kv。推配置后用 Tests 的直线、横移与转向子项复核。</p>
+</div>
+</details>
+<details class="sub" id="Foresight-Tuner-STRAFE-BRAKING">
+<summary>STRAFE_BRAKING</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>Foresight Tuner → Stage 的单项重测。算法使用当前 pedro.braking.heading 两项系数与 pedro.heading.pid.p 保持车头，先确认这些值可用。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>选择 STRAFE_BRAKING，填横向距离（默认 36 in，最小执行值 15 in）。摆正车头，在左右两侧预留行程和制动余量再开始。</li>
+<li>底盘先向左、再向回，多次换不同功率记录横向制动距离。若沿横轴超出设定距离 24 in，或在纵轴偏出 48 in，程序会停机并报告坐标。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>将 strafeBrakingLinearCoefficient / strafeBrakingQuadraticCoefficient 分别填入 pedro.braking.strafe.linear / quadratic。当前制动阶段上限 70 s；超时先核对横移方向与 Pinpoint 读数，再重跑。</p>
+</div>
+</details>
+<details class="sub" id="Foresight-Tuner-FORWARD-TRANSLATIONAL">
+<summary>FORWARD_TRANSLATIONAL</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>在车头前方预留直线空间及停下所需的余量。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>进入 Foresight Tuner → Stage → FORWARD_TRANSLATIONAL，确认配置提示，从静止开始。</li>
+<li>底盘以 0.4 功率向前运行约 1.2 s 后自动停驱动。等网页返回该轴稳态及加速段拟合的结果，途中不需要操作摇杆。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>Primary kP 填 pedro.translation.forward.large_error_pid.p，Secondary kP 填 small_error_pid.p。另记录 coast kV、brake kV，分别填 pedro.feedforward.coast_kv、brake_kv。</p>
+<p>看到 Failed calibration 或 only … samples 时，核对定位器是否连续读到加速及稳态速度，再从静止重测。</p>
+</div>
+</details>
+<details class="sub" id="Foresight-Tuner-STRAFE-TRANSLATIONAL">
+<summary>STRAFE_TRANSLATIONAL</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>在车头左侧预留直线空间及停下所需的余量。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>进入 Foresight Tuner → Stage → STRAFE_TRANSLATIONAL，确认配置提示，从静止开始。</li>
+<li>底盘以 0.4 功率向左运行约 1.2 s 后自动停驱动。等网页返回该轴稳态及加速段拟合的结果，途中不需要操作摇杆。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>Primary kP 填 pedro.translation.strafe.large_error_pid.p，Secondary kP 填 small_error_pid.p。此阶段仅给横向的两组 kP。</p>
+<p>看到 Failed calibration 或 only … samples 时，核对定位器是否连续读到加速及稳态速度，再从静止重测。</p>
+</div>
+</details>
+<details class="sub" id="Foresight-Tuner-HEADING">
+<summary>HEADING</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>给机器人留出原地转动空间，先在 Pose Test 中确认转动车头时航向读数变化。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>进入 Foresight Tuner → Stage → HEADING，从静止启动。程序以 0.4 功率原地转约 1.2 s，采集角速度，再停驱动。</li>
+<li>等拟合结束。如显示 Failed calibration 或样本太少，查看实际转动和定位器角速度，再复位重跑。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>heading kP 填 pedro.heading.pid.p。这个单项只测航向反馈，不会产生 Heading Braking 的两个系数；可用 Turn and Return Test 检查转向及回正。</p>
+</div>
+</details>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ForesightTuner.java#L24">查看对应源码</a>
+<a href="#Foresight-Tuner">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-35">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-Foresight-Tuner" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="Tests" data-category="Pedro AutoTune" data-disabled="false">
+<details>
+<summary><span><span class="name">Tests</span><span class="desc">从 14 个子测试选择路径跟随、转向、定位或手动驾驶验证。</span></span><span class="kind">AutoTune 网页</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>连接 AutoTune，进入 Tests。自动路径项目要使用已验证的麦轮底盘、Pinpoint 和 Foresight；准备卷尺、起点和车头方向标记以便比较终点。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>在 Select 表单的 Test 下拉选择项目，默认 Line Test。参与路径的 Distance 以英寸计，默认 48；Turn angle (degrees) 只用于 Turn and Return Test，本车默认 90°。</li>
+<li>确认起点和车头后启动所选阶段。手动项使用手柄 1；路径项从当时的位姿建局部原点，自动运行。根据子项提示等待定时结束或主动按 Stop。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>网页的 Completed 取自各子项的返回值。定时运行的直线、曲线和转向项目只检查是否跑满阶段时间；终点、过冲或车头偏差需实际观察或测量。仅 Odometry Test 对 X、Y 与航向分别给出阈值判断。</p>
+<h3>Test 下拉选项（14 项）</h3>
+<details class="sub" id="Tests-Hold-Test">
+<summary>Hold Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>在地面标记起始位置和车头方向，给车留出纠偏空间。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Hold Test。启动后程序将当前位置设为 (0,0,0)，持续调用 hold。</li>
+<li>观察车静置时是否抖动；施加轻微位移再撤去外力，观察底盘能否回到标记。检查完按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>比较回位误差、过冲及静止时抖动。程序没有写入增益或按误差给出合格判定。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Line-Test">
+<summary>Line Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>沿车头方向标记起点与终点，距离对应表单 Distance，默认 48 in。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>选择 Tests → Line Test 并启动，底盘保持起始朝向，沿 X 轴驶向 (Distance,0)。</li>
+<li>每到路径参数终点就反向，并在去程和回程间反复切换，直到 short_stage_timeout_s（本车为 6 s）。需要等到端点稳定再测量时，使用 Settled Line Test。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>记录方向、往返时的侧偏及端点过冲。Completed=true 只表示计时结束，并不要求在终点误差范围内。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Settled-Line-Test">
+<summary>Settled Line Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>按 Distance（默认 48 in）在正前方标记去程端点，并标起点朝向。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Settled Line Test，填 D 并启动。底盘保持初始朝向，朝 (D,0) 行驶，到达后继续收敛。</li>
+<li>到 short_stage_timeout_s 一半时切换到回程，当前为开始后 3 s；到整段 6 s 自行停机。即使前一段尚未到位，时间到了也会切换。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>观察去程余差、回程余差及车头摆动。需要在去程终点用尺测量时，选相应的 one way 测量项，以免机器人开始返程。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Settled-Strafe-Test">
+<summary>Settled Strafe Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>按 Distance（默认 48 in）在正左方标记去程端点，并标起点朝向。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Settled Strafe Test，填 D 并启动。底盘保持初始朝向，朝 (0,D) 行驶，到达后继续收敛。</li>
+<li>到 short_stage_timeout_s 一半时切换到回程，当前为开始后 3 s；到整段 6 s 自行停机。即使前一段尚未到位，时间到了也会切换。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>观察去程余差、回程余差及车头摆动。需要在去程终点用尺测量时，选相应的 one way 测量项，以免机器人开始返程。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Forward-Measurement-one-way">
+<summary>Forward Measurement (one way)</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>从同一车体参考点量 Distance（默认 48 in），沿向前方向标出终点。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Forward Measurement (one way)，填 D，摆正车头后启动。底盘保持原始朝向，驶向 (D,0)。</li>
+<li>跑满 short_stage_timeout_s（本车 6 s）即停驱动，全程不返程。等底盘停稳，再从相同参考点量实际位移。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>记录实际位移与 D 的差以及垂直于运动方向的侧偏。Completed=true 只表示本次跑满计时，程序不会替你量尺或校正参数。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Strafe-Measurement-one-way">
+<summary>Strafe Measurement (one way)</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>从同一车体参考点量 Distance（默认 48 in），沿向左横移方向标出终点。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Strafe Measurement (one way)，填 D，摆正车头后启动。底盘保持原始朝向，驶向 (0,D)。</li>
+<li>跑满 short_stage_timeout_s（本车 6 s）即停驱动，全程不返程。等底盘停稳，再从相同参考点量实际位移。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>记录实际位移与 D 的差以及垂直于运动方向的侧偏。Completed=true 只表示本次跑满计时，程序不会替你量尺或校正参数。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Turn-and-Return-Test">
+<summary>Turn and Return Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>标出初始朝向。清出车体原地转向所需的整圈空间。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>选 Tests → Turn and Return Test。填 Turn angle (degrees)，默认 +90°，程序将数值转为弧度。</li>
+<li>启动后以原位置为目标，先转到指定相对角。到 short_stage_timeout_s 的一半改为回零，默认在 3 s 切换、6 s 停机。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>比较第一次转向和回正时的实际角度、过冲和中心漂移。阶段按时间切换，即使提前回正或未转够也依计时结束。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Constant-Heading-Curve-Test">
+<summary>Constant Heading Curve Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>以起点为原点，在车前与车左均留出 Distance（默认 48 in）及余量。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Constant Heading Curve Test，填距离 D。去程从 (0,0) 沿控制点 (D,0) 的二次曲线到 (D,D)。</li>
+<li>启动后底盘自动执行。来回全程保持起始朝向 0°，过弯时观察车体能否维持方向。到短阶段计时的一半即切回程，当前为 3 s，6 s 停机。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>观察横移侧滑和航向偏差，测量回到起点时的偏差。Completed 表示计时运行结束；若距离过长导致去程尚未到位，先缩短 D 再比较。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Curve-Test">
+<summary>Curve Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>以起点为原点，在车前与车左均留出 Distance（默认 48 in）及余量。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选择 Curve Test，填距离 D。去程从 (0,0) 沿控制点 (D,0) 的二次曲线到 (D,D)。</li>
+<li>启动后底盘自动执行。去程车头沿路径切线，回程使用 reverseTangent 倒向沿原曲线回撤。到短阶段计时的一半即切回程，当前为 3 s，6 s 停机。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>观察弯道切线朝向及回程衔接，测量回到起点时的偏差。Completed 表示计时运行结束；若距离过长导致去程尚未到位，先缩短 D 再比较。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Interpolation-Test">
+<summary>Interpolation Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>在车前和车左留出一块 Distance × Distance 的区域（默认 D=48 in），另留车身和转向余量。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选 Interpolation Test，填 D 后启动。路径从 (0,0) 经控制点 (D,0) 向 (D,D) 弯行，去程航向目标固定为 180°。</li>
+<li>达到路径参数终点后回程。回程前半按曲线切线转向，后半保持 0°；每到参数终点继续交替，需主动按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>观察回程中点附近航向策略切换以及回到起点时的表现。此项持续运行，没有上述曲线检查的 6 s 自动结束。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Localization-Test">
+<summary>Localization Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>麦轮和 Pinpoint 同时工作。标记起点，连接手柄 1。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>选择 Tests → Localization Test 后启动，程序将当时的位置归零。手柄 1 左摇杆前后驾驶、左右横移，右摇杆左右转向。</li>
+<li>分次做直行、左移和原地转向，每项观察 Pose；也可开回起点比较坐标。结束按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>朝初始正前方开主要观察 X，向左横移主要观察 Y，转动时看航向。用运动方向与读数一起定位问题；程序不自动更改方向或比例。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Odometry-Test">
+<summary>Odometry Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>底盘会自行前行、左移和转向，各约 1 s，给三个动作都留出净空。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 下拉选 Odometry Test。其内部阶段标题也显示 Localization Test，但此项由程序驱动，无需摇杆。</li>
+<li>启动归零，依次以 0.5 功率前进、左移、正向转动，最后进入 IDLE。等出现 Test=Completed，读完 xPod、yPod、Heading 三项再按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>以最终位姿的 X、Y 分别判断：负值为 Flipped，非负且小于 2 in 为 Too high，大于 144 in 为 Too low，区间内为 Good。转向累计角也按符号和范围检查，0.02 rad 至 2π rad 为 Good。</p>
+<p>三项均曾判为 Good 后，结束才能返回通过；否则网页会报 Failed odometry test。这个范围只能筛查轴向与比例的明显错误。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Driving-Test">
+<summary>Driving Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>机器人放在可低速试车的地面，连接手柄 1。这项只创建麦轮驱动。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选 Driving Test 并启动。依次轻推手柄 1 左摇杆向前、向左，再动右摇杆转向，逐一确认实际动作。</li>
+<li>松杆后检查停稳，再试组合动作，完成按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>可据实际车轮动作回查四个电机名称和方向。此项不读取里程计；如需对照位姿，改用 Localization Test。</p>
+</div>
+</details>
+<details class="sub" id="Tests-Pose-Test">
+<summary>Pose Test</summary>
+<div class="sub-body">
+<h4>准备条件</h4>
+<p>仅需本车的 Pinpoint 定位器。底盘不会接收驱动指令，可用手推车。</p>
+<h4>操作顺序</h4>
+<ol>
+<li>在 Tests 选 Pose Test，先保持静止再启动。读 Before reset、Immediately after reset、After first update 三个定格值。</li>
+<li>沿起始朝向直推、向左横推，再原地转动车身；从 Live pose 对照 X、Y、航向的变化，最后按 Stop。</li>
+</ol>
+<h4>结果怎么读</h4>
+<p>三组定格值可区分归零调用当下和下一次传感器更新是否有回跳。Live pose 用来核对轴向、换算比例与航向；本项不估计或写入偏置。</p>
+</div>
+</details>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/Tests.java#L27">查看对应源码</a>
+<a href="#Tests">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-36">已完成安全检查</label>
+<label class="check"><input type="checkbox" data-key="ftctest-run-Tests" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<section class="category" data-category="SDK 工具">
+<h2>SDK 工具</h2>
+<article id="UtilityTestGamepad" data-category="SDK 工具" data-disabled="false">
+<details>
+<summary><span><span class="name">Test Gamepad</span><span class="desc">分别查看两只手柄的按键、扳机和摇杆原始输入。</span></span><span class="kind">DS · Utility OpModes</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>先在 DS 分配手柄 1 和手柄 2。打开右上角 ⋮ → Utility OpModes → Test Gamepad。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 出现提示后按播放键。轮流操作两只手柄，核对输入落在 Gamepad 1 或 Gamepad 2 的对应区域。</li>
+<li>转动每个摇杆，操作扳机，逐个按方向键、肩键、摇杆按键及面键，观察数值和 Buttons 字符串。SDK 识别为受支持的 PS4 时还会列出触摸板两指的位置或 false。查看结束按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>检查摇杆回中情况、扳机行程以及每个实体键对应的名称。按钮列表只列出当前按住的键。测试只显示输入，无自动判定或保存。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestGamepad.java#L37">查看对应源码</a>
+<a href="#UtilityTestGamepad">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-run-UtilityTestGamepad" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+<article id="UtilityTestHardware" data-category="SDK 工具" data-disabled="false">
+<details>
+<summary><span><span class="name">Test Hardware</span><span class="desc">按设备名巡检端口，读传感器或向单个执行器发送命令。</span></span><span class="kind">DS · Utility OpModes</span></summary>
+<div class="body">
+<h3>准备条件</h3>
+<p>激活待检查的 RC 硬件配置。需要驱动执行器时确认该机构允许单台独立运动，尤其是机械耦合的双舵机。打开 DS 右上角 ⋮ → Utility OpModes → Test Hardware。</p>
+<h3>操作顺序</h3>
+<ol>
+<li>INIT 看 Num Configurations，按播放键。手柄 1 十字键左右循环选择设备，先对照 Config Name、Device Type、Connection Info 确认端口。空列表会显示 No Devices。</li>
+<li>电机或 CR 舵机用左摇杆纵轴选正负功率，按住 RB 才会把 Value 写给设备。要停止，保持该设备选中，居中左摇杆并按 RB 写入 0，再松 RB 或切设备。单独松开 RB 不会写入 0。电机项还显示 Encoder。</li>
+<li>位置舵机同样用左摇杆纵轴选 0–1，中心对应 0.5，按 RB 下发。读传感器时，左右切到目标设备后移动实物或按动开关，观察读数，结束按 DS STOP。</li>
+</ol>
+<h3>结果怎么读</h3>
+<p>按设备类型读取 RGB、距离（in/cm）、触碰、IMU 姿态、模拟电压或数字量。Webcam 只报告 isAttached。Testing: Not supported 表示工具未实现该类型的读数，Exception 显示调用错误。</p>
+<div class="tools">
+<a href="https://github.com/ohmybott/37049-2/blob/f11ed55afae8277733fae27a79adbe2fe5684e31/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestHardware.java#L56">查看对应源码</a>
+<a href="#UtilityTestHardware">本项链接</a>
+<label class="check"><input type="checkbox" data-key="ftctest-run-UtilityTestHardware" data-test>已完成测试</label>
+</div>
+</div>
+</details>
+</article>
+</section>
+<footer class="small"><p id="storage-note">勾选保存在当前浏览器和网址下。安全检查和完成测试分别记录。</p>
+<p>依据 <a href="https://github.com/ohmybott/37049-2/tree/f11ed55afae8277733fae27a79adbe2fe5684e31">37049-2 · f11ed55a</a> 的注册代码、配置与运行逻辑编写。配置值为该版本仓库默认值，车上以当前生效配置为准。打开源码链接需要相应仓库权限。</p></footer>
+</main>
+</body>
+</html>
